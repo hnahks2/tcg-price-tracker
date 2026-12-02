@@ -1,11 +1,27 @@
 {
  "sets": [
   {
+   "groupId": 24722,
+   "name": "ME: 30th Celebration",
+   "abbr": "30C",
+   "publishedOn": "2026-09-16",
+   "updated": "2026-12-02 18:27",
+   "count": 161
+  },
+  {
+   "groupId": 24837,
+   "name": "ME: 30th Celebration Classic Collection",
+   "abbr": "30C",
+   "publishedOn": "2026-09-16",
+   "updated": "2026-12-02 18:27",
+   "count": 30
+  },
+  {
    "groupId": 24831,
    "name": "ME06: Delta Reign",
    "abbr": "DLR",
    "publishedOn": "2026-11-06",
-   "updated": "2026-12-02 18:26",
+   "updated": "2026-12-02 18:27",
    "count": 228
   }
  ],
