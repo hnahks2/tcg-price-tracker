@@ -59,6 +59,10 @@ td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 svg text{fill:var(--muted);font-size:10px}
 a{color:var(--accent)}
 .ranges{display:flex;gap:6px;margin:8px 0}
+.c{position:relative}
+.star{position:absolute;top:6px;right:6px;width:34px;height:34px;border-radius:50%;border:0;font-size:18px;line-height:1;cursor:pointer;
+  background:rgba(0,0,0,.45);color:#fff}
+.star.on{background:#f5b301;color:#fff}
 </style>
 </head>
 <body>
@@ -112,6 +116,23 @@ function change(p, days){
 const pct = v => v == null ? '' : `<span class="tag ${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '▲' : v < 0 ? '▼' : ''}${Math.abs(v).toFixed(1)}%</span>`;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+// ===== Danh sách theo dõi riêng (lưu trên trình duyệt, đồng bộ bằng link) =====
+// Mỗi mục là "groupId|productId-variant"
+let watch = new Set(store.get('watch', []));
+const saveWatch = () => store.set('watch', [...watch]);
+const WATCH = 'watch';
+
+function importFromUrl(){
+  const p = new URLSearchParams(location.search).get('watch');
+  if (!p) return;
+  const items = p.split(',').filter(x => /^\d+\|\d+-.+$/.test(x));
+  const fresh = items.filter(x => !watch.has(x)).length;
+  if (items.length && confirm(`Thêm ${fresh} sản phẩm từ link vào danh sách theo dõi của bạn?`)) {
+    items.forEach(x => watch.add(x)); saveWatch(); store.set('set', WATCH);
+  }
+  history.replaceState(null, '', location.pathname);
+}
+
 async function init(){
   try {
     index = await (await fetch('data/index.json', {cache:'no-store'})).json();
@@ -119,73 +140,99 @@ async function init(){
     $('#sub').textContent = 'Chưa có dữ liệu. Hãy chạy "Cập nhật giá hằng ngày" trong tab Actions trên GitHub.';
     return;
   }
+  importFromUrl();
   rate = store.get('rate', index.usdToVnd || 26500);
   $('#rate').value = rate;
-  const opt = s => `<option value="${s.groupId}">${esc(s.name)}${s.supplemental ? ' (phụ)' : ''}</option>`;
-  const feat = (index.featured || []).map(id => index.sets.find(s => s.groupId == id)).filter(Boolean);
-  const byYear = {};
-  index.sets.forEach(s => (byYear[(s.publishedOn || '????').slice(0, 4)] ??= []).push(s));
-  $('#set').innerHTML = (feat.length ? `<optgroup label="⭐ Đang theo dõi">${feat.map(opt).join('')}</optgroup>` : '')
-    + Object.keys(byYear).sort().reverse().map(y => `<optgroup label="${y}">${byYear[y].map(opt).join('')}</optgroup>`).join('');
+  fillSetSelect();
   const saved = store.get('set', null);
-  if (saved && index.sets.some(s => s.groupId == saved)) $('#set').value = saved;
+  if (saved === WATCH || (saved && index.sets.some(s => s.groupId == saved))) $('#set').value = saved;
   $('#sort').value = store.get('sort', 'price');
   await loadSet();
 }
 
-// Giá theo ngày được lưu thành từng file nhỏ: data/prices/{ngày}/{set}.json
-let meta, priceCache = {}, loadedDays = 0;
+function fillSetSelect(){
+  const cur = $('#set').value;
+  const opt = s => `<option value="${s.groupId}">${esc(s.name)}${s.supplemental ? ' (phụ)' : ''}</option>`;
+  const feat = (index.featured || []).map(id => index.sets.find(s => s.groupId == id)).filter(Boolean);
+  const byYear = {};
+  index.sets.forEach(s => (byYear[(s.publishedOn || '????').slice(0, 4)] ??= []).push(s));
+  $('#set').innerHTML = `<option value="${WATCH}">⭐ Danh sách của tôi (${watch.size})</option>`
+    + (feat.length ? `<optgroup label="Set nổi bật">${feat.map(opt).join('')}</optgroup>` : '')
+    + Object.keys(byYear).sort().reverse().map(y => `<optgroup label="${y}">${byYear[y].map(opt).join('')}</optgroup>`).join('');
+  if (cur) $('#set').value = cur;
+}
+
+// ===== Tải dữ liệu: data/sets/{set}.json + data/prices/{ngày}/{set}.json =====
+let view = {gids: [], only: null}, metaCache = {}, priceCache = {}, loadedDays = 0;
+const getMeta = async gid => metaCache[gid] ??= await fetch(`data/sets/${gid}.json`).then(r => r.ok ? r.json() : {products: {}}).catch(() => ({products: {}}));
+
 async function loadDays(n){
-  const gid = meta.groupId;
   const dates = index.dates.slice(-n);
-  await Promise.all(dates.map(async d => {
+  await Promise.all(view.gids.flatMap(gid => dates.map(async d => {
     const k = d + '/' + gid;
     if (k in priceCache) return;
     try { const r = await fetch(`data/prices/${k}.json`); priceCache[k] = r.ok ? await r.json() : null; }
     catch { priceCache[k] = null; }
-  }));
+  })));
   loadedDays = Math.max(loadedDays, dates.length);
   buildCards();
 }
 
 function buildCards(){
-  const gid = meta.groupId;
   const dates = index.dates.slice(-loadedDays);
-  const days = dates.map(d => priceCache[d + '/' + gid] || {});
-  const keys = new Set(days.flatMap(Object.keys));
-  data = {groupId: gid, name: meta.name, dates};
-  cards = [...keys].map(key => {
-    const id = key.slice(0, key.indexOf('-')), variant = key.slice(key.indexOf('-') + 1);
-    const m = meta.products[id] || {name: '?', number: '', rarity: 'Khác', img: '', url: ''};
-    const p = days.map(d => d[key]?.[0] ?? null);
-    const last = [...days].reverse().find(d => d[key])?.[key] || [];
-    const [now] = lastVal(p);
-    return {...m, id, key, variant, p, now, low: last[1], mid: last[2], high: last[3],
-            d1: change(p, 1), d7: change(p, 7), d30: change(p, 30)};
-  });
+  data = {dates};
+  cards = [];
+  for (const gid of view.gids) {
+    const meta = metaCache[gid] || {products: {}};
+    const days = dates.map(d => priceCache[d + '/' + gid] || {});
+    let keys = new Set(days.flatMap(Object.keys));
+    if (view.only) keys = [...keys].filter(k => view.only.has(gid + '|' + k));
+    for (const key of keys) {
+      const id = key.slice(0, key.indexOf('-')), variant = key.slice(key.indexOf('-') + 1);
+      const m = meta.products[id] || {name: '?', number: '', rarity: 'Khác', img: '', url: ''};
+      const p = days.map(d => d[key]?.[0] ?? null);
+      const last = [...days].reverse().find(d => d[key])?.[key] || [];
+      const [now] = lastVal(p);
+      cards.push({...m, id, gid, setName: meta.name, uid: gid + '|' + key, variant, p, now,
+                  low: last[1], mid: last[2], high: last[3], d1: change(p, 1), d7: change(p, 7), d30: change(p, 30)});
+    }
+  }
 }
 
 async function loadSet(){
-  const gid = $('#set').value;
-  store.set('set', gid);
+  const sel = $('#set').value;
+  store.set('set', sel);
   $('#grid').innerHTML = '<div class="empty">Đang tải…</div>';
-  meta = await (await fetch(`data/sets/${gid}.json`)).json();
+  const isWatch = sel === WATCH;
+  view = isWatch
+    ? {gids: [...new Set([...watch].map(x => x.split('|')[0]))], only: watch}
+    : {gids: [sel], only: null};
+  await Promise.all(view.gids.map(getMeta));
   loadedDays = 0;
   await loadDays(31);
   const all = [...new Set(cards.map(c => c.rarity))].sort((a, b) => (a === 'Sealed') - (b === 'Sealed') || a.localeCompare(b));
-  const savedR = store.get('rar:' + gid, null);
-  rarities = new Set(savedR ?? all.filter(r => (index.defaultRarities || []).includes(r)));
+  const savedR = store.get('rar:' + sel, null);
+  // Danh sách riêng: mặc định hiện hết; set thường: mặc định SIR/IR/Classic
+  rarities = new Set(savedR ?? (isWatch ? all : all.filter(r => (index.defaultRarities || []).includes(r))));
+  if (isWatch) all.forEach(r => { if (!savedR?.includes(r) && !store.get('rarSeen:watch', []).includes(r)) rarities.add(r); });
+  if (isWatch) store.set('rarSeen:watch', all);
   if (!rarities.size) rarities = new Set(all);
   $('#chips').innerHTML = all.map(r => `<button class="chip${rarities.has(r) ? ' on' : ''}" data-r="${esc(r)}">${esc(r)}</button>`).join('')
     + `<button class="chip" data-r="*">Tất cả</button>`;
-  const s = index.sets.find(x => x.groupId == gid) || {};
-  $('#sub').textContent = `${meta.name} · phát hành ${s.publishedOn || '?'} · cập nhật ${index.updated} · ${index.dates.length} ngày dữ liệu`;
+  if (isWatch) {
+    $('#sub').innerHTML = `Danh sách của tôi · ${watch.size} sản phẩm từ ${view.gids.length} set · cập nhật ${index.updated}
+      · <a href="#" id="sync">🔗 Đồng bộ sang máy khác</a>`;
+  } else {
+    const s = index.sets.find(x => x.groupId == sel) || {};
+    $('#sub').textContent = `${metaCache[sel].name} · phát hành ${s.publishedOn || '?'} · cập nhật ${index.updated} · ${index.dates.length} ngày dữ liệu`;
+  }
   render();
 }
 
 function render(){
   const q = $('#q').value.trim().toLowerCase();
   const sort = $('#sort').value;
+  const isWatch = $('#set').value === WATCH;
   let list = cards.filter(c => rarities.has(c.rarity) && (!q || c.name.toLowerCase().includes(q) || c.number.toLowerCase().includes(q)));
   const by = {
     price: (a, b) => (b.now ?? -1) - (a.now ?? -1),
@@ -201,21 +248,33 @@ function render(){
   const ups = list.filter(c => c.d1 > 0).length, downs = list.filter(c => c.d1 < 0).length;
   const top = [...list].filter(c => c.d7 != null).sort(by.d7)[0];
   $('#summary').innerHTML = `
-    <div class="stat"><span>Số thẻ đang lọc</span><b>${list.length}</b></div>
-    <div class="stat"><span>Tổng giá trị 1 bộ</span><b>${usd(total)}</b><span>${vnd(total)}</span></div>
+    <div class="stat"><span>Số sản phẩm đang lọc</span><b>${list.length}</b></div>
+    <div class="stat"><span>${isWatch ? 'Tổng giá trị danh sách' : 'Tổng giá trị 1 bộ'}</span><b>${usd(total)}</b><span>${vnd(total)}</span></div>
     <div class="stat"><span>Hôm nay</span><b><span class="up">▲${ups}</span> · <span class="down">▼${downs}</span></b></div>
     <div class="stat"><span>Tăng mạnh nhất 7 ngày</span><b style="font-size:13px">${top ? esc(top.name) + ' ' + pct(top.d7) : '—'}</b></div>`;
 
+  const empty = isWatch && !watch.size
+    ? 'Danh sách đang trống. Chọn một set bất kỳ rồi bấm ☆ trên thẻ/sản phẩm để thêm vào đây.'
+    : 'Không có sản phẩm nào khớp bộ lọc.';
   $('#grid').innerHTML = list.length ? list.map(c => `
-    <div class="c" data-k="${esc(c.key)}">
+    <div class="c" data-k="${esc(c.uid)}">
+      <button class="star${watch.has(c.uid) ? ' on' : ''}" data-star="${esc(c.uid)}" aria-label="Theo dõi">${watch.has(c.uid) ? '★' : '☆'}</button>
       <img loading="lazy" src="${esc(c.img)}" alt="${esc(c.name)}">
       <div class="b">
         <div class="nm">${esc(c.name)}</div>
-        <div class="meta">${c.number ? "#" + esc(c.number) + " · " : ""}${esc(c.rarity)}${c.variant !== 'Normal' && c.variant !== 'Holofoil' ? ' · ' + esc(c.variant) : ''}</div>
+        <div class="meta">${isWatch ? esc(c.setName) + ' · ' : ''}${c.number ? '#' + esc(c.number) + ' · ' : ''}${esc(c.rarity)}${c.variant !== 'Normal' && c.variant !== 'Holofoil' ? ' · ' + esc(c.variant) : ''}</div>
         <div class="px"><span class="usd">${usd(c.now)}</span><span class="vnd">${vnd(c.now)}</span></div>
         <div class="chg">${c.d1 != null ? '<span class="meta">1N</span>' + pct(c.d1) : ''}${c.d7 != null ? '<span class="meta">7N</span>' + pct(c.d7) : ''}</div>
       </div>
-    </div>`).join('') : '<div class="empty">Không có thẻ nào khớp bộ lọc.</div>';
+    </div>`).join('') : `<div class="empty">${empty}</div>`;
+}
+
+function toggleWatch(uid){
+  watch.has(uid) ? watch.delete(uid) : watch.add(uid);
+  saveWatch();
+  fillSetSelect();
+  if ($('#set').value === WATCH) { view.only = watch; buildCards(); }
+  render();
 }
 
 function chart(c, days){
@@ -237,7 +296,7 @@ function chart(c, days){
 }
 
 function openCard(key, days = store.get('days', 30)){
-  const c = cards.find(x => x.key === key);
+  const c = cards.find(x => x.uid === key);
   if (!c) return;
   const big = c.img.replace('_200w', '_400w');
   $('#dlg').innerHTML = `<div style="position:relative">
@@ -246,6 +305,7 @@ function openCard(key, days = store.get('days', 30)){
       <img src="${esc(big)}" alt="${esc(c.name)}">
       <div>
         <div class="nm" style="font-size:16px">${esc(c.name)}</div>
+        <div class="meta">${esc(c.setName)}</div>
         <div class="meta">${c.number ? "#" + esc(c.number) + " · " : ""}${esc(c.rarity)} · ${esc(c.variant)}</div>
         <div class="px" style="justify-content:flex-start;gap:10px"><span class="usd" style="font-size:22px">${usd(c.now)}</span><span class="vnd" style="font-size:13px">${vnd(c.now)}</span></div>
         <div class="ranges">${[7, 30, 90, 365].map(d => `<button class="chip${d == days ? ' on' : ''}" data-days="${d}">${d === 365 ? '1 năm' : d + ' ngày'}</button>`).join('')}</div>
@@ -254,7 +314,9 @@ function openCard(key, days = store.get('days', 30)){
           <tr><td>Thay đổi 1 / 7 / 30 ngày</td><td>${pct(c.d1) || '—'} ${pct(c.d7) || '—'} ${pct(c.d30) || '—'}</td></tr>
           <tr><td>Low / Mid / High</td><td>${usd(c.low)} / ${usd(c.mid)} / ${usd(c.high)}</td></tr>
         </table>
-        <p><a href="${esc(c.url)}" target="_blank" rel="noopener">Xem trên TCGplayer ↗</a></p>
+        <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="chip${watch.has(c.uid) ? ' on' : ''}" data-star="${esc(c.uid)}">${watch.has(c.uid) ? '★ Đang theo dõi' : '☆ Thêm vào danh sách'}</button>
+          <a href="${esc(c.url)}" target="_blank" rel="noopener">Xem trên TCGplayer ↗</a></p>
       </div>
     </div></div>`;
   $('#dlg').dataset.k = key;
@@ -269,13 +331,24 @@ $('#chips').onclick = e => {
   const r = e.target.dataset.r; if (r == null) return;
   if (r === '*') rarities = new Set(cards.map(c => c.rarity));
   else rarities.has(r) ? rarities.delete(r) : rarities.add(r);
-  store.set('rar:' + data.groupId, [...rarities]);
+  store.set('rar:' + $('#set').value, [...rarities]);
   document.querySelectorAll('#chips .chip').forEach(b => b.classList.toggle('on', rarities.has(b.dataset.r)));
   render();
 };
-$('#grid').onclick = e => { const el = e.target.closest('.c'); if (el) openCard(el.dataset.k); };
+$('#grid').onclick = e => {
+  const st = e.target.dataset.star; if (st) return toggleWatch(st);
+  const el = e.target.closest('.c'); if (el) openCard(el.dataset.k);
+};
+$('#sub').onclick = async e => {
+  if (e.target.id !== 'sync') return;
+  e.preventDefault();
+  const url = location.origin + location.pathname + '?watch=' + [...watch].join(',');
+  try { await navigator.clipboard.writeText(url); alert('Đã sao chép link. Mở link này trên điện thoại/máy khác để có cùng danh sách.'); }
+  catch { prompt('Sao chép link này và mở trên máy khác:', url); }
+};
 $('#dlg').onclick = e => {
   if (e.target === $('#dlg') || e.target.classList.contains('close')) return $('#dlg').close();
+  const st = e.target.dataset.star; if (st) { toggleWatch(st); return openCard(st, store.get('days', 30)); }
   const d = +e.target.dataset.days;
   if (d) {
     store.set('days', d);
