@@ -2,7 +2,8 @@ name: Cập nhật giá hằng ngày
 
 on:
   schedule:
-    - cron: "17 22 * * *"   # 05:17 sáng giờ Việt Nam (sau khi TCGCSV cập nhật)
+    - cron: "7 21 * * *"    # 04:07 sáng VN — ngay sau khi TCGCSV cập nhật (~20:00 UTC)
+    - cron: "7 1 * * *"     # 08:07 sáng VN — chạy lại dự phòng, ghi đè cùng ngày
   workflow_dispatch:        # cho phép bấm chạy tay trong tab Actions
   push:
     paths:
