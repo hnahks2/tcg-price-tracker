@@ -170,7 +170,7 @@ def main():
             failed += 1
             print(f"!! Lỗi set {g['name']}: {e}", file=sys.stderr)
 
-    sets = sorted(index.values(), key=lambda s: s.get("publishedOn", ""), reverse=True)
+    sets = list(index.values())  # giữ đúng thứ tự trong config.json
     with open(index_path, "w", encoding="utf-8") as f:
         json.dump({
             "sets": sets,

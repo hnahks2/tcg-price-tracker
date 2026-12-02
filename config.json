@@ -1,6 +1,13 @@
 {
   "categoryId": 3,
-  "sets": ["latest"],
+  "sets": [
+    24722,
+    24837,
+    "latest"
+  ],
   "usdToVnd": 26500,
-  "defaultRarities": ["Special Illustration Rare", "Illustration Rare"]
+  "defaultRarities": [
+    "Special Illustration Rare",
+    "Illustration Rare"
+  ]
 }
