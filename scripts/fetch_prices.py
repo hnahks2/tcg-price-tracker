@@ -41,7 +41,10 @@ def resolve_sets(wanted, groups, today):
         if isinstance(w, int) or (isinstance(w, str) and w.isdigit()):
             g = next((x for x in groups if x["groupId"] == int(w)), None)
         elif w == "latest":
-            main = [x for x in released if not x.get("isSupplemental")]
+            # Set chính có mã dạng "SV10:", "ME02:"... — loại promo, trainer kit, deck
+            bad = re.compile(r"promo|trainer kit|deck|collection|mcdonald|trick or trade|energies", re.I)
+            main = [x for x in released if not x.get("isSupplemental")
+                    and re.match(r"^[A-Z]{2,4}\d[\w.]*:", x["name"]) and not bad.search(x["name"])]
             main.sort(key=lambda x: x.get("publishedOn", ""), reverse=True)
             g = main[0] if main else None
         else:
@@ -149,11 +152,15 @@ def main():
     groups = get(f"{BASE}/{cat}/groups")
     targets = resolve_sets(cfg.get("sets", ["latest"]), groups, today)
 
+    # Danh sách mọi set (để tra tên/groupId chính xác khi muốn thêm set)
+    with open(os.path.join(DATA, "groups.json"), "w", encoding="utf-8") as f:
+        rows = sorted(groups, key=lambda x: x.get("publishedOn", ""), reverse=True)
+        json.dump([{"groupId": g["groupId"], "name": g["name"], "publishedOn": g.get("publishedOn", "")[:10],
+                    "supplemental": g.get("isSupplemental", False)} for g in rows],
+                  f, ensure_ascii=False, indent=0)
+
     index_path = os.path.join(DATA, "index.json")
     index = {}
-    if os.path.exists(index_path):
-        with open(index_path, encoding="utf-8") as f:
-            index = {s["groupId"]: s for s in json.load(f).get("sets", [])}
 
     failed = 0
     for g in targets:
