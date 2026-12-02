@@ -69,6 +69,27 @@ td img{width:40px;border-radius:4px;display:block}
 }
 .hint{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted);margin-top:10px}
 #results .cands{flex-wrap:wrap;overflow:visible}
+.btn.big{display:block;width:100%;margin-top:12px;padding:14px;font-size:16px;font-weight:700;border-radius:14px}
+.btn.big span{display:block;font-size:12px;font-weight:400;opacity:.8}
+dialog.full{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff;display:none;flex-direction:column}
+dialog.full[open]{display:flex}
+#camWrap,#cropWrap{position:relative;flex:1;overflow:hidden;touch-action:none}
+#vid{width:100%;height:100%;object-fit:cover;display:block}
+#guide{position:absolute;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.45)}
+#guide span{position:absolute;top:-28px;left:0;right:0;text-align:center;font-size:13px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:fl .25s}
+@keyframes fl{from{opacity:.7}to{opacity:0}}
+.cambar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#000}
+.cambar .btn{background:#222;color:#fff;border-color:#444}
+.cambar .btn.primary{background:#fff;color:#000}
+#camCount{color:#ccc;min-width:90px;text-align:right}
+#snap{width:72px;height:72px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 3px #000;cursor:pointer}
+#snap:active{transform:scale(.92)}
+.cropHead{padding:12px 16px;display:flex;flex-direction:column;gap:2px;background:#000}
+#cropWrap{display:flex;align-items:flex-start;justify-content:center}
+#cropImg{max-width:100%;max-height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#cropBox{position:absolute;border:3px solid #4ade80;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none}
 </style>
 </head>
 <body>
@@ -86,9 +107,10 @@ td img{width:40px;border-radius:4px;display:block}
     <button class="btn small" id="delLot">Xóa lô</button>
   </div>
 
+  <button class="btn primary big" id="camBtn">📷 Quét bằng camera <span>(chính xác nhất · chụp liên tục)</span></button>
   <label class="drop" id="drop">
-    <b>📷 Chụp hoặc chọn ảnh thẻ</b>
-    <span class="muted">Chọn nhiều ảnh cùng lúc để quét hàng loạt · mỗi ảnh 1 thẻ, chụp thẳng, thẻ chiếm gần hết khung</span>
+    <b>🖼️ Chọn ảnh có sẵn</b>
+    <span class="muted">Chọn nhiều ảnh cùng lúc để quét hàng loạt · mỗi ảnh 1 thẻ</span>
     <input type="file" id="file" accept="image/*" multiple hidden>
   </label>
 
@@ -117,6 +139,28 @@ td img{width:40px;border-radius:4px;display:block}
     Nếu không đúng, bấm “Tìm tay” để gõ. Ảnh chỉ xử lý trên máy bạn, không tải lên đâu cả.
   </div>
 </div>
+
+<dialog id="cam" class="full">
+  <div id="camWrap">
+    <video id="vid" playsinline muted autoplay></video>
+    <div id="guide"><span>Đặt thẻ vừa khung</span></div>
+    <div id="flash"></div>
+  </div>
+  <div class="cambar">
+    <button class="btn" id="camClose">Xong</button>
+    <button id="snap" aria-label="Chụp"></button>
+    <span id="camCount" class="muted"></span>
+  </div>
+</dialog>
+
+<dialog id="crop" class="full">
+  <div class="cropHead"><b>Kéo để khoanh đúng mép thẻ</b><span class="muted">Khung càng sát mép thẻ, đọc càng chính xác</span></div>
+  <div id="cropWrap"><img id="cropImg" alt=""><div id="cropBox"></div></div>
+  <div class="cambar">
+    <button class="btn" id="cropCancel">Hủy</button>
+    <button class="btn primary" id="cropGo">Quét vùng này</button>
+  </div>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script>
@@ -153,6 +197,7 @@ async function loadData(){
     }
     return r;
   });
+  buildNames();
   $('#status').textContent = `${rows.length.toLocaleString('vi-VN')} sản phẩm · giá ngày ${index.dates.at(-1)} · cập nhật ${index.updated}`;
 }
 
@@ -179,6 +224,48 @@ async function variants(pid, gid){
 const bestPrice = async r => (await variants(r.pid, r.gid)).list[0]?.price ?? null;
 
 // ================= Đối chiếu =================
+// Từ điển tên: từ chính của tên Pokémon/Trainer (vd "zapdos", "pikachu") -> các sản phẩm
+const STOP = new Set('ex gx vmax vstar mega the of and card energy team holo full art promo staff prerelease jumbo oversized alolan galarian hisuian paldean radiant shining prime break star dark light basic stamped reverse league pokemon trainer weakness resistance retreat ability attack damage stage rule illus benched opponent counter counters attached your this coin flip heads tails discard hand deck turn draw search switch active bench energies prize prizes cards does also into from that each knocked'.split(' '));
+let byName = new Map(), nameBuckets = new Map();
+function buildNames(){
+  for (const r of rows) {
+    if (r.rarity === 'Sealed') continue;
+    for (const t of new Set(r.tok)) {
+      if (t.length < 4 || STOP.has(t) || /\d/.test(t)) continue;
+      (byName.get(t) || byName.set(t, []).get(t)).push(r);
+    }
+  }
+  for (const k of byName.keys()) (nameBuckets.get(k[0]) || nameBuckets.set(k[0], []).get(k[0])).push(k);
+}
+function lev(a, b, max){
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev = Array.from({length: b.length + 1}, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i]; let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      rowMin = Math.min(rowMin, cur[j]);
+    }
+    if (rowMin > max) return max + 1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+// Tìm tên Pokémon trong chữ OCR, chấp nhận sai 1–2 ký tự (vd "Zapd0s", "Pikachv")
+function findNames(words){
+  const found = new Map();
+  for (const w0 of words) {
+    const w = w0.replace(/0/g, 'o').replace(/1/g, 'l').replace(/5/g, 's');
+    if (w.length < 4 || !/^[a-z]+$/.test(w) || STOP.has(w)) continue;
+    if (byName.has(w)) { found.set(w, Math.max(found.get(w) || 0, 1)); continue; }
+    if (w.length < 5) continue;
+    for (const k of nameBuckets.get(w[0]) || []) {
+      const max = k.length >= 8 ? 2 : 1;
+      if (lev(w, k, max) <= max) found.set(k, Math.max(found.get(k) || 0, .8));
+    }
+  }
+  return found;
+}
 function nameScore(r, words){
   if (!r.tok.length) return 0;
   return r.tok.filter(t => t.length >= 2 && words.has(t)).length / r.tok.length;
@@ -186,28 +273,62 @@ function nameScore(r, words){
 function matchText(text){
   const up = text.toUpperCase().replace(/[Il|\\]/g, '/').replace(/O(?=\d)|(?<=\d)O/g, '0');
   const words = new Set(tokens(text));
-  const pairs = [...up.matchAll(/([A-Z]{0,3}\d{1,3})\s*\/\s*([A-Z]{0,3}\d{2,3})/g)].map(m => [normNum(m[1]), normNum(m[2])]);
+  const names = findNames(words);
+  names.forEach((_, k) => words.add(k));
+  const pairCount = new Map();
+  for (const m of up.matchAll(/([A-Z]{0,3}\d{1,3})\s*\/\s*([A-Z]{0,3}\d{2,3})/g)) {
+    const k = normNum(m[1]) + '/' + normNum(m[2]);
+    pairCount.set(k, (pairCount.get(k) || 0) + 1);
+  }
+  const pairs = [...pairCount.keys()].map(k => k.split('/'));
+  // số đứng riêng chỉ tin khi có 3 chữ số (049) hoặc có chữ đi kèm (TG05, SWSH001) — tránh nhầm sát thương/HP như 30, 60
+  const lone = new Set((up.match(/\b[A-Z]{1,4}\d{1,3}\b|\b\d{3}\b/g) || []).map(normNum));
+  pairs.forEach(([a]) => lone.add(a));
   const score = new Map();
-  const add = (r, s) => { if (r.rarity !== 'Sealed' && s > (score.get(r) || 0)) score.set(r, s); };
+  const add = (r, s) => {
+    if (r.rarity === 'Sealed') return;
+    if (names.size && s > 50 && !nameScore(r, words)) s = 50;   // ảnh đã có tên Pokémon mà ứng viên khác tên → không cho lên đầu
+    if (s > (score.get(r) || 0)) score.set(r, s);
+  };
+  // 1) số thẻ dạng 152/128 — chính xác nhất
+  const hasBig = pairs.some(([, b]) => b.length >= 3);
+  const CONF = new Set(['5,8', '8,5', '6,8', '8,6', '3,8', '8,3', '0,8', '8,0', '1,7', '7,1', '5,6', '6,5', '0,9', '9,0']);
+  const confusable = (x, y) => [...x].some((c, i) => c !== y[i] && CONF.has(c + ',' + y[i]));
   for (const [a, b] of pairs) {
-    (byNum.get(a + '/' + b) || []).forEach(r => add(r, 100 + 40 * nameScore(r, words)));
+    const votes = Math.min(9, 3 * (pairCount.get(a + '/' + b) - 1));
+    // mẫu số 3 chữ số (vd /128) là số thẻ thật; khi đã có số như vậy thì "16/30" chỉ là số phụ → hạ điểm
+    const big = b.length >= 3 ? 30 : hasBig ? -30 : 0;   // mẫu số 3 chữ số (vd /128) là số thẻ thật; /30 thường là số phụ
+    (byNum.get(a + '/' + b) || []).forEach(r => add(r, 100 + 40 * nameScore(r, words) + votes + big));
     (byNumer.get(a) || []).forEach(r => { const ns = nameScore(r, words); if (ns > 0) add(r, 30 + 50 * ns); });
-  }
-  // Mã set in trên thẻ (30C, SVP, PAL...) + số thẻ đứng riêng (promo: "SVP 049")
-  const codes = new Set(up.match(/\b[A-Z0-9]{3,5}\b/g) || []);
-  const lone = [...new Set((up.match(/\b\d{3}\b/g) || []).map(normNum))];
-  for (const s of index.sets) {
-    if (!s.abbr || s.abbr.length < 3 || !codes.has(s.abbr.toUpperCase())) continue;
-    for (const n of lone) (byNumer.get(n) || []).filter(r => r.gid === s.groupId).forEach(r => add(r, 90 + 40 * nameScore(r, words)));
-  }
-  if (score.size < 3 && words.size) {
-    for (const r of rows) {
-      const ns = nameScore(r, words);
-      if (ns >= .99) add(r, 15 * ns);   // chỉ gợi ý khi khớp trọn tên, tránh gợi ý linh tinh
+    // OCR hay đọc nhầm 1 chữ số (8↔5, 6↔8...) → đưa cả số "hàng xóm" cùng mẫu số vào danh sách để bạn chọn bằng mắt
+    if (a.length >= 2) for (const [k, list] of byNum) {
+      const [a2, b2] = k.split('/');
+      if (b2 === b && a2 !== a && a2.length === a.length && lev(a2, a, 1) === 1) list.forEach(r => add(r, 75 + 40 * nameScore(r, words) + big + (confusable(a2, a) ? 5 : 0)));
     }
   }
+  // 2) mã set in trên thẻ (30C, SVP, PAL...) + số thẻ 3 chữ số (promo: "SVP 049")
+  const codes = new Set(text.match(/\b[A-Z0-9]{3,5}\b/g) || []);   // mã set phải in hoa trên ảnh
+  const lone3 = [...new Set((up.match(/\b\d{3}\b/g) || []).map(normNum))];
+  for (const s of index.sets) {
+    if (!s.abbr || s.abbr.length < 3 || !codes.has(s.abbr.toUpperCase())) continue;
+    for (const n of lone3) (byNumer.get(n) || []).filter(r => r.gid === s.groupId).forEach(r => add(r, 90 + 40 * nameScore(r, words)));
+  }
+  // 3) tên Pokémon (kể cả đọc sai nhẹ) — cộng điểm nếu số thẻ cũng xuất hiện
+  for (const [k, q] of names) {
+    for (const r of byName.get(k)) add(r, 45 * q + 10 * nameScore(r, words) + (r.a && lone.has(r.a) ? 60 : 0));
+  }
+  // Thưởng điểm: mã set in trên thẻ trùng set của ứng viên (vd 30C), số thẻ khớp nguyên văn (vd "038/128")
+  const rawUp = text.toUpperCase();
+  for (const [r, sc] of score) {
+    let bonus = 0;
+    const ab = setById[r.gid]?.abbr;
+    if (ab && ab.length >= 3 && codes.has(ab.toUpperCase())) bonus += 25;
+    if (r.number && r.number.length >= 5 && rawUp.includes(r.number.toUpperCase())) bonus += 10;
+    score.set(r, sc + bonus);
+  }
   const pub = r => setById[r.gid]?.publishedOn || '';
-  return [...score.entries()].sort((x, y) => y[1] - x[1] || pub(y[0]).localeCompare(pub(x[0]))).slice(0, 10).map(x => x[0]);
+  const sorted = [...score.entries()].sort((x, y) => y[1] - x[1] || pub(y[0]).localeCompare(pub(x[0])));
+  return {list: sorted.slice(0, 12).map(x => x[0]), best: sorted[0]?.[1] || 0};
 }
 
 function search(q){
@@ -216,14 +337,13 @@ function search(q){
   const numM = q.match(/(?:^|\s)([A-Z]{0,3}\d{1,3})(?:\s*\/\s*([A-Z]{0,3}\d{1,3}))?(?=\s|$)/i);
   const words = parts.filter(t => !/^\d+$/.test(t) && !(numM && t.toUpperCase() === normNum(numM[1])));
   const a = numM ? normNum(numM[1]) : null, b = numM?.[2] ? normNum(numM[2]) : null;
-  const setWords = words;
   const pub = r => setById[r.gid]?.publishedOn || '';
   const res = rows.filter(r => {
     if (a && r.a !== a) return false;
     if (b && r.b !== b) return false;
     const s = setById[r.gid] || {};
     const hay = (r.name + ' ' + (s.name || '') + ' ' + (s.abbr || '') + ' ' + r.rarity).toLowerCase();
-    return setWords.every(w => hay.includes(w));
+    return words.every(w => hay.includes(w));
   });
   return res.sort((x, y) => pub(y).localeCompare(pub(x))).slice(0, 40);
 }
@@ -242,62 +362,104 @@ async function loadImage(file){
   const im = new Image(); im.src = url; await im.decode();
   return {im, url};
 }
-// Cắt 1 dải ảnh (tỉ lệ 0..1), phóng to, chuyển xám + tăng tương phản
-function strip(im, y0, y1, targetW = 1400){
-  const w = im.naturalWidth, h = im.naturalHeight;
-  const sy = Math.round(h * y0), sh = Math.round(h * (y1 - y0));
-  const scale = targetW / w;
-  const c = document.createElement('canvas'); c.width = targetW; c.height = Math.max(1, Math.round(sh * scale));
-  const g = c.getContext('2d'); g.drawImage(im, 0, sy, w, sh, 0, 0, c.width, c.height);
-  const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
+const dims = s => [s.naturalWidth || s.videoWidth || s.width, s.naturalHeight || s.videoHeight || s.height];
+// Cắt vùng (sx,sy,sw,sh) từ ảnh/canvas, phóng tới rộng targetW, chuyển xám + tăng tương phản tự động
+function prep(src, sx, sy, sw, sh, targetW, mode = 'ac'){
+  const c = document.createElement('canvas');
+  c.width = Math.round(targetW); c.height = Math.max(8, Math.round(sh * targetW / sw));
+  const g = c.getContext('2d', {willReadFrequently: true});
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), px = d.data, hist = new Uint32Array(256);
+  for (let i = 0; i < px.length; i += 4) { const v = (.299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2]) | 0; px[i] = v; hist[v]++; }
+  let lo = 0, hi = 255;
+  if (mode === 'c') { lo = 43; hi = 213; }          // tăng tương phản cố định ×1.5 quanh mức xám giữa
+  if (mode === 'ac') {
+    const cut = c.width * c.height * .02;
+    for (let s = 0; lo < 255 && (s += hist[lo]) < cut; lo++);
+    for (let s = 0; hi > 0 && (s += hist[hi]) < cut; hi--);
+    if (hi <= lo) { lo = 0; hi = 255; }
+  }
   for (let i = 0; i < px.length; i += 4) {
-    let v = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2];
-    v = Math.max(0, Math.min(255, (v - 128) * 1.5 + 128));
+    const v = Math.max(0, Math.min(255, (px[i] - lo) * 255 / (hi - lo)));
     px[i] = px[i + 1] = px[i + 2] = v;
   }
   g.putImageData(d, 0, 0);
   return c;
 }
-// Ảnh thật thường có nền xung quanh thẻ → đọc cả ảnh ở độ phân giải cao trước,
-// chưa ra số thẻ thì đọc lại kiểu "chữ rời rạc", cuối cùng mới thử dải trên/dưới (khi thẻ chiếm kín khung).
-const hasNum = t => /\d{1,3}\s*[\/|]\s*\d{2,3}/.test(t);
-async function ocr(im){
+async function read(canvas, psm){
   const w = await getWorker();
-  const W = Math.min(2000, Math.max(im.naturalWidth, im.naturalHeight)) * im.naturalWidth / Math.max(im.naturalWidth, im.naturalHeight);
-  const full = strip(im, 0, 1, Math.round(W));
-  await w.setParameters({tessedit_pageseg_mode: '3'});
-  let text = (await w.recognize(full)).data.text;
-  await w.setParameters({tessedit_pageseg_mode: '11'});
-  text += '\n' + (await w.recognize(full)).data.text;   // bắt thêm tên Pokémon ở đầu thẻ
-  if (!hasNum(text)) {
-    await w.setParameters({tessedit_pageseg_mode: '3'});
-    for (const [a, b] of [[.83, 1], [0, .16]]) text += '\n' + (await w.recognize(strip(im, a, b))).data.text;
-  }
+  await w.setParameters({tessedit_pageseg_mode: psm});
+  return (await w.recognize(canvas)).data.text;
+}
+// Khi đã biết đúng khung thẻ (camera có khung ngắm / khoanh vùng tay): đọc dải tên (trên) và góc in số (dưới)
+async function ocrCard(card){
+  const [W, H] = dims(card);
+  const z = w => Math.min(3000, w * 3.5);   // số thẻ in rất nhỏ → phóng ~3.5 lần
+  const top = prep(card, 0, 0, W, H * .13, 1800);
+  const bl = [0, H * .86, W * .6, H * .14], br = [W * .45, H * .86, W * .55, H * .14];
+  const passes = [
+    [top, '6'], [top, '11'],
+    [prep(card, ...bl, z(bl[2])), '6'], [prep(card, ...bl, z(bl[2]), 'c'), '6'],   // góc dưới trái (thẻ đời mới)
+    [prep(card, ...br, z(br[2])), '6'],                                             // góc dưới phải (thẻ đời cũ)
+    [prep(card, 0, H * .85, W, H * .15, 1800), '6'],
+  ];
+  let text = '';
+  for (const [c, psm] of passes) text += '\n' + await read(c, psm);
   return text;
+}
+// Ảnh tải lên: chưa biết thẻ nằm đâu → đọc cả ảnh nhiều kiểu rồi "bỏ phiếu" (mỗi lần đọc có thể sai 1 chữ số)
+async function ocrPhoto(im){
+  const [w, h] = dims(im), L = Math.max(w, h);
+  const at = size => w * Math.min(1, size / L);
+  let text = '';
+  for (const [size, mode, psm] of [[1600, 'gray', '3'], [1600, 'c', '11'], [1600, 'ac', '11'], [1000, 'gray', '11']])
+    text += '\n' + await read(prep(im, 0, 0, w, h, at(size), mode), psm);
+  // ảnh đã cắt sát thẻ (tỉ lệ gần 63:88) → đọc thêm theo vùng như camera
+  const ratio = Math.min(w, h) / Math.max(w, h);
+  if (matchText(text).best < 100 && ratio > .66 && ratio < .78) text += '\n' + await ocrCard(im);
+  return text;
+}
+function cropCanvas(src, x, y, w, h){
+  const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h);
+  c.getContext('2d').drawImage(src, x, y, w, h, 0, 0, c.width, c.height);
+  return c;
 }
 
 // ================= Hàng chờ quét =================
-let queue = [], qid = 0;
-async function addFiles(files){
+let queue = [], qid = 0, busy = false;
+function addFiles(files){
   files = [...files].filter(f => f.type.startsWith('image/'));
-  if (!files.length) return;
   for (const f of files) queue.push({id: ++qid, file: f, state: 'wait'});
-  renderQueue();
-  for (const item of queue.filter(x => x.state === 'wait')) {
-    item.state = 'ocr'; renderQueue();
+  renderQueue(); processQueue();
+}
+function addCardCanvas(canvas){
+  const t = document.createElement('canvas'); t.width = 144; t.height = Math.round(144 * canvas.height / canvas.width);
+  t.getContext('2d').drawImage(canvas, 0, 0, t.width, t.height);
+  queue.push({id: ++qid, card: canvas, url: t.toDataURL('image/jpeg', .7), state: 'wait'});
+  renderQueue(); processQueue();
+}
+async function processQueue(){
+  if (busy) return;
+  busy = true;
+  for (let it; (it = queue.find(x => x.state === 'wait'));) {
+    it.state = 'ocr'; renderQueue();
     try {
-      const {im, url} = await loadImage(item.file);
-      item.url = url;
-      renderQueue();
-      item.text = await ocr(im);
-      item.cands = matchText(item.text);
-      item.state = 'pick';
-    } catch (e) {
-      console.error(e);
-      item.state = 'pick'; item.cands = []; item.err = true;
-    }
-    renderQueue();
+      if (!it.card && !it.im) { const {im, url} = await loadImage(it.file); it.im = im; it.url = url; renderQueue(); }
+      it.text = it.card ? await ocrCard(it.card) : await ocrPhoto(it.im);
+      const m = matchText(it.text);
+      it.cands = m.list; it.best = m.best; it.err = false;
+    } catch (e) { console.error(e); it.cands = []; it.best = 0; it.err = true; }
+    it.state = 'pick'; it.manual = null; renderQueue();
   }
+  busy = false;
+  updateCamCount();
+}
+function finish(it){
+  it.state = 'done';
+  if (it.url?.startsWith('blob:')) URL.revokeObjectURL(it.url);
+  it.im = it.card = it.file = null;
+  renderQueue();
 }
 
 async function candHtml(list, attr){
@@ -322,10 +484,13 @@ async function renderQueue(){
     else if (it.state === 'ocr') body = '<div class="muted">🔎 Đang đọc chữ trên thẻ… (lần đầu tải bộ đọc ~10MB)</div>';
     else {
       const list = it.manual ?? it.cands;
+      const unsure = !it.manual && list.length && it.best < 80;
       body = (list.length
-        ? `<div class="muted">${it.manual ? 'Kết quả tìm tay' : 'Bấm vào thẻ đúng'}:</div><div class="cands">${await candHtml(list, `data-pick="${it.id}" data-r`)}</div>`
-        : `<div class="warn">${it.err ? 'Không đọc được ảnh.' : 'Không nhận ra thẻ (ảnh lóa/mờ).'} Gõ tên + số thẻ in ở góc dưới, vd: <b>zapdos 049</b>.</div>`)
+        ? `<div class="muted">${it.manual ? 'Kết quả tìm tay' : unsure ? 'Chưa chắc chắn — chọn thẻ đúng, hoặc khoanh vùng thẻ để quét lại' : 'Bấm vào thẻ đúng'}:</div>
+           <div class="cands">${await candHtml(list, `data-pick="${it.id}" data-r`)}</div>`
+        : `<div class="warn">${it.err ? 'Không đọc được ảnh.' : 'Không nhận ra thẻ (ảnh lóa/mờ).'} Khoanh vùng thẻ để quét lại, hoặc gõ tên + số thẻ, vd: <b>zapdos 049</b>.</div>`)
         + `<div class="row" style="margin-top:6px"><input type="search" placeholder="Tìm tay: tên / số thẻ" data-find="${it.id}" value="${esc(it.q || '')}">
+           ${it.im ? `<button class="btn small" data-crop="${it.id}">✂️ Khoanh vùng thẻ</button>` : ''}
            <button class="btn small" data-skip="${it.id}">Bỏ ảnh</button></div>`;
     }
     return `<div class="scan">${it.url ? `<img src="${it.url}" alt="">` : '<img alt="">'}<div>${body}</div></div>`;
@@ -334,6 +499,76 @@ async function renderQueue(){
   const focused = document.activeElement?.dataset?.find;
   $('#queue').innerHTML = html.join('');
   if (focused) { const el = $(`[data-find="${focused}"]`); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); }
+}
+
+// ================= Camera có khung ngắm =================
+const CARD = 63 / 88;   // tỉ lệ thẻ Pokémon
+let stream = null;
+function guideRect(){
+  const wrap = $('#camWrap'), cw = wrap.clientWidth, ch = wrap.clientHeight;
+  let h = ch * .8, w = h * CARD;
+  if (w > cw * .86) { w = cw * .86; h = w / CARD; }
+  return {x: (cw - w) / 2, y: (ch - h) / 2, w, h, cw, ch};
+}
+function placeGuide(){
+  const g = guideRect(), el = $('#guide');
+  Object.assign(el.style, {left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px'});
+}
+async function openCamera(){
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 3840}}, audio: false});
+  } catch (e) {
+    alert('Không mở được camera. Hãy cho phép quyền camera, hoặc dùng "Chọn ảnh" bên dưới.');
+    return;
+  }
+  const v = $('#vid'); v.srcObject = stream;
+  $('#cam').showModal();
+  await v.play().catch(() => {});
+  placeGuide(); updateCamCount();
+}
+function closeCamera(){
+  stream?.getTracks().forEach(t => t.stop()); stream = null;
+  $('#cam').close();
+}
+function snap(){
+  const v = $('#vid'); if (!v.videoWidth) return;
+  const g = guideRect();
+  // video hiển thị kiểu "cover": đổi toạ độ khung ngắm sang toạ độ điểm ảnh thật của video
+  const s = Math.max(g.cw / v.videoWidth, g.ch / v.videoHeight);
+  const ox = (g.cw - v.videoWidth * s) / 2, oy = (g.ch - v.videoHeight * s) / 2;
+  const x = (g.x - ox) / s, y = (g.y - oy) / s, w = g.w / s, h = g.h / s;
+  addCardCanvas(cropCanvas(v, x, y, w, h));
+  const f = $('#flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  if (navigator.vibrate) navigator.vibrate(30);
+  updateCamCount();
+}
+function updateCamCount(){
+  const n = queue.filter(x => x.card && x.state !== 'done').length, busyN = queue.filter(x => x.state === 'wait' || x.state === 'ocr').length;
+  if ($('#camCount')) $('#camCount').textContent = n ? `${n} thẻ chờ xác nhận${busyN ? ` · đang đọc ${busyN}` : ''}` : '';
+}
+
+// ================= Khoanh vùng thẻ bằng tay =================
+let cropItem = null, cropRect = null;
+function openCrop(it){
+  cropItem = it;
+  const imgEl = $('#cropImg'); imgEl.src = it.url;
+  $('#crop').showModal();
+  imgEl.onload = null;
+  const init = () => {
+    const W = imgEl.clientWidth, H = imgEl.clientHeight;
+    let h = H * .78, w = h * CARD; if (w > W * .9) { w = W * .9; h = w / CARD; }
+    cropRect = {x: (W - w) / 2, y: (H - h) / 2, w, h}; drawCrop();
+  };
+  imgEl.complete ? requestAnimationFrame(init) : (imgEl.onload = init);
+}
+function drawCrop(){ Object.assign($('#cropBox').style, {left: $('#cropImg').offsetLeft + cropRect.x + 'px', top: cropRect.y + 'px', width: cropRect.w + 'px', height: cropRect.h + 'px'}); }
+function runCrop(rect = cropRect){
+  const it = cropItem, imgEl = $('#cropImg');
+  const k = it.im.naturalWidth / imgEl.clientWidth;
+  it.card = cropCanvas(it.im, rect.x * k, rect.y * k, rect.w * k, rect.h * k);
+  it.state = 'wait'; it.q = ''; it.manual = null;
+  $('#crop').close();
+  renderQueue(); processQueue();
 }
 
 // ================= Lô =================
@@ -416,6 +651,27 @@ async function exportCsv(){
 
 // ================= Sự kiện =================
 $('#file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+$('#camBtn').onclick = openCamera;
+$('#camClose').onclick = closeCamera;
+$('#cam').addEventListener('cancel', e => { e.preventDefault(); closeCamera(); });
+$('#snap').onclick = snap;
+addEventListener('resize', () => { if ($('#cam').open) placeGuide(); });
+$('#cropCancel').onclick = () => $('#crop').close();
+$('#cropGo').onclick = () => runCrop();
+{ // kéo khung khoanh vùng (tính theo toạ độ ảnh đang hiển thị)
+  let start = null;
+  const pos = e => { const r = $('#cropImg').getBoundingClientRect(); return {x: Math.max(0, Math.min(r.width, e.clientX - r.left)), y: Math.max(0, Math.min(r.height, e.clientY - r.top))}; };
+  const wrap = $('#cropWrap');
+  wrap.addEventListener('pointerdown', e => { start = pos(e); wrap.setPointerCapture(e.pointerId); });
+  wrap.addEventListener('pointermove', e => {
+    if (!start) return;
+    const p = pos(e);
+    const off = $('#cropImg').offsetLeft;
+    cropRect = {x: Math.min(start.x, p.x), y: Math.min(start.y, p.y), w: Math.abs(p.x - start.x), h: Math.abs(p.y - start.y)};
+    Object.assign($('#cropBox').style, {left: off + cropRect.x + 'px', top: cropRect.y + 'px', width: cropRect.w + 'px', height: cropRect.h + 'px'});
+  });
+  wrap.addEventListener('pointerup', () => { start = null; });
+}
 const drop = $('#drop');
 ['dragover', 'dragenter'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
 ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
@@ -439,9 +695,10 @@ document.body.addEventListener('click', async e => {
   if (d.pick) {
     const [g, p] = d.r.split('|').map(Number);
     await addToLot(g, p);
-    queue.find(x => x.id == d.pick).state = 'done'; renderQueue();
+    finish(queue.find(x => x.id == d.pick)); updateCamCount();
   }
-  if (d.skip) { queue.find(x => x.id == d.skip).state = 'done'; renderQueue(); }
+  if (d.skip) { finish(queue.find(x => x.id == d.skip)); updateCamCount(); }
+  if (d.crop) openCrop(queue.find(x => x.id == d.crop));
   const L = lot();
   if (d.inc) { L.items[d.inc].qty++; saveLots(); renderLot(); }
   if (d.dec) { const it = L.items[d.dec]; it.qty > 1 ? it.qty-- : L.items.splice(d.dec, 1); saveLots(); renderLot(); }
