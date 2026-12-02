@@ -1,0 +1,17 @@
+{
+ "sets": [
+  {
+   "groupId": 1543,
+   "name": "EX Trainer Kit 1: Latias & Latios",
+   "abbr": "PR",
+   "publishedOn": "2026-12-01",
+   "updated": "2026-12-02 18:26",
+   "count": 20
+  }
+ ],
+ "usdToVnd": 26500,
+ "defaultRarities": [
+  "Special Illustration Rare",
+  "Illustration Rare"
+ ]
+}
