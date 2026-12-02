@@ -121,28 +121,65 @@ async function init(){
   }
   rate = store.get('rate', index.usdToVnd || 26500);
   $('#rate').value = rate;
-  $('#set').innerHTML = index.sets.map(s => `<option value="${s.groupId}">${esc(s.name)}</option>`).join('');
+  const opt = s => `<option value="${s.groupId}">${esc(s.name)}${s.supplemental ? ' (phụ)' : ''}</option>`;
+  const feat = (index.featured || []).map(id => index.sets.find(s => s.groupId == id)).filter(Boolean);
+  const byYear = {};
+  index.sets.forEach(s => (byYear[(s.publishedOn || '????').slice(0, 4)] ??= []).push(s));
+  $('#set').innerHTML = (feat.length ? `<optgroup label="⭐ Đang theo dõi">${feat.map(opt).join('')}</optgroup>` : '')
+    + Object.keys(byYear).sort().reverse().map(y => `<optgroup label="${y}">${byYear[y].map(opt).join('')}</optgroup>`).join('');
   const saved = store.get('set', null);
   if (saved && index.sets.some(s => s.groupId == saved)) $('#set').value = saved;
   $('#sort').value = store.get('sort', 'price');
   await loadSet();
 }
 
+// Giá theo ngày được lưu thành từng file nhỏ: data/prices/{ngày}/{set}.json
+let meta, priceCache = {}, loadedDays = 0;
+async function loadDays(n){
+  const gid = meta.groupId;
+  const dates = index.dates.slice(-n);
+  await Promise.all(dates.map(async d => {
+    const k = d + '/' + gid;
+    if (k in priceCache) return;
+    try { const r = await fetch(`data/prices/${k}.json`); priceCache[k] = r.ok ? await r.json() : null; }
+    catch { priceCache[k] = null; }
+  }));
+  loadedDays = Math.max(loadedDays, dates.length);
+  buildCards();
+}
+
+function buildCards(){
+  const gid = meta.groupId;
+  const dates = index.dates.slice(-loadedDays);
+  const days = dates.map(d => priceCache[d + '/' + gid] || {});
+  const keys = new Set(days.flatMap(Object.keys));
+  data = {groupId: gid, name: meta.name, dates};
+  cards = [...keys].map(key => {
+    const id = key.slice(0, key.indexOf('-')), variant = key.slice(key.indexOf('-') + 1);
+    const m = meta.products[id] || {name: '?', number: '', rarity: 'Khác', img: '', url: ''};
+    const p = days.map(d => d[key]?.[0] ?? null);
+    const last = [...days].reverse().find(d => d[key])?.[key] || [];
+    const [now] = lastVal(p);
+    return {...m, id, key, variant, p, now, low: last[1], mid: last[2], high: last[3],
+            d1: change(p, 1), d7: change(p, 7), d30: change(p, 30)};
+  });
+}
+
 async function loadSet(){
   const gid = $('#set').value;
   store.set('set', gid);
-  data = await (await fetch(`data/${gid}.json`, {cache:'no-store'})).json();
-  cards = Object.entries(data.cards).map(([key, c]) => {
-    const [now] = lastVal(c.p);
-    return {...c, key, now, d1: change(c.p, 1), d7: change(c.p, 7), d30: change(c.p, 30)};
-  });
-  const all = [...new Set(cards.map(c => c.rarity))].sort();
+  $('#grid').innerHTML = '<div class="empty">Đang tải…</div>';
+  meta = await (await fetch(`data/sets/${gid}.json`)).json();
+  loadedDays = 0;
+  await loadDays(31);
+  const all = [...new Set(cards.map(c => c.rarity))].sort((a, b) => (a === 'Sealed') - (b === 'Sealed') || a.localeCompare(b));
   const savedR = store.get('rar:' + gid, null);
   rarities = new Set(savedR ?? all.filter(r => (index.defaultRarities || []).includes(r)));
   if (!rarities.size) rarities = new Set(all);
   $('#chips').innerHTML = all.map(r => `<button class="chip${rarities.has(r) ? ' on' : ''}" data-r="${esc(r)}">${esc(r)}</button>`).join('')
     + `<button class="chip" data-r="*">Tất cả</button>`;
-  $('#sub').textContent = `${data.name} · cập nhật ${data.updated} · ${data.dates.length} ngày dữ liệu`;
+  const s = index.sets.find(x => x.groupId == gid) || {};
+  $('#sub').textContent = `${meta.name} · phát hành ${s.publishedOn || '?'} · cập nhật ${index.updated} · ${index.dates.length} ngày dữ liệu`;
   render();
 }
 
@@ -152,7 +189,7 @@ function render(){
   let list = cards.filter(c => rarities.has(c.rarity) && (!q || c.name.toLowerCase().includes(q) || c.number.toLowerCase().includes(q)));
   const by = {
     price: (a, b) => (b.now ?? -1) - (a.now ?? -1),
-    num: (a, b) => parseInt(a.number) - parseInt(b.number),
+    num: (a, b) => (parseInt(a.number) || 1e9) - (parseInt(b.number) || 1e9),
     d1: (a, b) => (b.d1 ?? -1e9) - (a.d1 ?? -1e9),
     d7: (a, b) => (b.d7 ?? -1e9) - (a.d7 ?? -1e9),
     d30: (a, b) => (b.d30 ?? -1e9) - (a.d30 ?? -1e9),
@@ -174,7 +211,7 @@ function render(){
       <img loading="lazy" src="${esc(c.img)}" alt="${esc(c.name)}">
       <div class="b">
         <div class="nm">${esc(c.name)}</div>
-        <div class="meta">#${esc(c.number)} · ${esc(c.rarity)}${c.variant !== 'Normal' && c.variant !== 'Holofoil' ? ' · ' + esc(c.variant) : ''}</div>
+        <div class="meta">${c.number ? "#" + esc(c.number) + " · " : ""}${esc(c.rarity)}${c.variant !== 'Normal' && c.variant !== 'Holofoil' ? ' · ' + esc(c.variant) : ''}</div>
         <div class="px"><span class="usd">${usd(c.now)}</span><span class="vnd">${vnd(c.now)}</span></div>
         <div class="chg">${c.d1 != null ? '<span class="meta">1N</span>' + pct(c.d1) : ''}${c.d7 != null ? '<span class="meta">7N</span>' + pct(c.d7) : ''}</div>
       </div>
@@ -209,9 +246,9 @@ function openCard(key, days = store.get('days', 30)){
       <img src="${esc(big)}" alt="${esc(c.name)}">
       <div>
         <div class="nm" style="font-size:16px">${esc(c.name)}</div>
-        <div class="meta">#${esc(c.number)} · ${esc(c.rarity)} · ${esc(c.variant)}</div>
+        <div class="meta">${c.number ? "#" + esc(c.number) + " · " : ""}${esc(c.rarity)} · ${esc(c.variant)}</div>
         <div class="px" style="justify-content:flex-start;gap:10px"><span class="usd" style="font-size:22px">${usd(c.now)}</span><span class="vnd" style="font-size:13px">${vnd(c.now)}</span></div>
-        <div class="ranges">${[7, 30, 90, 3650].map(d => `<button class="chip${d == days ? ' on' : ''}" data-days="${d}">${d === 3650 ? 'Tất cả' : d + ' ngày'}</button>`).join('')}</div>
+        <div class="ranges">${[7, 30, 90, 365].map(d => `<button class="chip${d == days ? ' on' : ''}" data-days="${d}">${d === 365 ? '1 năm' : d + ' ngày'}</button>`).join('')}</div>
         ${chart(c, days)}
         <table>
           <tr><td>Thay đổi 1 / 7 / 30 ngày</td><td>${pct(c.d1) || '—'} ${pct(c.d7) || '—'} ${pct(c.d30) || '—'}</td></tr>
@@ -239,7 +276,13 @@ $('#chips').onclick = e => {
 $('#grid').onclick = e => { const el = e.target.closest('.c'); if (el) openCard(el.dataset.k); };
 $('#dlg').onclick = e => {
   if (e.target === $('#dlg') || e.target.classList.contains('close')) return $('#dlg').close();
-  const d = e.target.dataset.days; if (d) { store.set('days', +d); openCard($('#dlg').dataset.k, +d); }
+  const d = +e.target.dataset.days;
+  if (d) {
+    store.set('days', d);
+    const k = $('#dlg').dataset.k;
+    if (d > loadedDays && loadedDays < index.dates.length) loadDays(Math.min(d, 400)).then(() => openCard(k, d));
+    else openCard(k, d);
+  }
 };
 init();
 </script>

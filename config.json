@@ -1,13 +1,14 @@
 {
   "categoryId": 3,
-  "sets": [
-    24722,
-    24837,
-    "latest"
-  ],
+  "sets": "all",
   "usdToVnd": 26500,
   "defaultRarities": [
     "Special Illustration Rare",
-    "Illustration Rare"
+    "Illustration Rare",
+    "Classic Collection"
+  ],
+  "featured": [
+    24722,
+    24837
   ]
 }

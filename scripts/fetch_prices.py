@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Tải giá TCGplayer hằng ngày (qua tcgcsv.com) và nối vào lịch sử giá trong data/.
+"""Tải giá TCGplayer hằng ngày (qua tcgcsv.com) cho mọi set Pokémon đã phát hành.
 
-Cấu hình trong config.json:
-  "sets": danh sách set cần theo dõi. Mỗi mục là:
-     - "latest"            -> set chính (không phải supplemental) mới phát hành gần nhất
-     - tên set (chuỗi)     -> khớp gần đúng với tên trên TCGplayer, ví dụ "Ascended Heroes"
-     - groupId (số)        -> mã set chính xác trên TCGplayer
+Cấu trúc dữ liệu:
+  data/index.json                      danh sách set, các ngày có dữ liệu, set nổi bật
+  data/sets/{groupId}.json             thông tin sản phẩm của set (chỉ ghi lại khi thay đổi)
+  data/prices/{YYYY-MM-DD}/{gid}.json  giá trong ngày: {"productId-variant": [market, low, mid, high]}
+  data/groups.json                     danh sách mọi set trên TCGplayer (để tra cứu)
+
+config.json:
+  "sets": "all" (mọi set đã phát hành) hoặc danh sách tên / groupId / "latest"
+  "featured": các set hiện đầu danh sách trên web
 """
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -18,15 +23,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 BASE = os.environ.get("TCGCSV_BASE", "https://tcgcsv.com/tcgplayer")
 VN_TZ = timezone(timedelta(hours=7))
+DELAY = float(os.environ.get("FETCH_DELAY", "0.15"))
 
 
 def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "tcg-price-tracker/1.0"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        body = json.load(r)
-    if isinstance(body, dict) and "results" in body:
-        return body["results"]
-    return body
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "tcg-price-tracker/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                body = json.load(r)
+            time.sleep(DELAY)
+            return body["results"] if isinstance(body, dict) and "results" in body else body
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(2 * (attempt + 1))
 
 
 def norm(s):
@@ -35,13 +46,14 @@ def norm(s):
 
 def resolve_sets(wanted, groups, today):
     released = [g for g in groups if g.get("publishedOn", "")[:10] <= today]
+    if wanted == "all":
+        return released
     out, seen = [], set()
     for w in wanted:
         g = None
         if isinstance(w, int) or (isinstance(w, str) and w.isdigit()):
             g = next((x for x in groups if x["groupId"] == int(w)), None)
         elif w == "latest":
-            # Set chính có mã dạng "SV10:", "ME02:"... — loại promo, trainer kit, deck
             bad = re.compile(r"promo|trainer kit|deck|collection|mcdonald|trick or trade|energies", re.I)
             main = [x for x in released if not x.get("isSupplemental")
                     and re.match(r"^[A-Z]{2,4}\d[\w.]*:", x["name"]) and not bad.search(x["name"])]
@@ -55,8 +67,7 @@ def resolve_sets(wanted, groups, today):
             g = cands[0] if cands else None
         if not g:
             print(f"!! Không tìm thấy set: {w}", file=sys.stderr)
-            continue
-        if g["groupId"] not in seen:
+        elif g["groupId"] not in seen:
             seen.add(g["groupId"])
             out.append(g)
     return out
@@ -74,110 +85,127 @@ def num_key(number):
     return int(m.group(1)) if m else 99999
 
 
-def update_set(cat, group, today):
-    gid = group["groupId"]
-    products = get(f"{BASE}/{cat}/{gid}/products")
-    prices = get(f"{BASE}/{cat}/{gid}/prices")
-    meta = {}
+def read_json(path, default=None):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    return default
+
+
+def write_json(path, obj, indent=None):
+    """Chỉ ghi khi nội dung đổi, để git không lưu bản trùng."""
+    text = json.dumps(obj, ensure_ascii=False, separators=(",", ":"), indent=indent)
+    old = None
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+    if old != text:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+
+def build_meta(group, products):
+    items = {}
     for p in products:
-        number = ext(p, "Number")
-        if not number:  # bỏ qua hàng sealed (booster, ETB...)
-            continue
-        meta[p["productId"]] = {
+        number = ext(p, "Number") or ""
+        rarity = ext(p, "Rarity") or ("Sealed" if not number else "Khác")
+        items[str(p["productId"])] = {
             "name": p.get("name", ""),
             "number": number,
-            "rarity": ext(p, "Rarity") or "Không rõ",
+            "rarity": rarity,
             "img": p.get("imageUrl", ""),
             "url": p.get("url", ""),
         }
+    items = dict(sorted(items.items(),
+                        key=lambda kv: (kv[1]["rarity"] == "Sealed", num_key(kv[1]["number"]), kv[1]["name"])))
+    return {
+        "groupId": group["groupId"],
+        "name": group["name"],
+        "abbr": group.get("abbreviation", ""),
+        "publishedOn": group.get("publishedOn", "")[:10],
+        "products": items,
+    }
 
-    path = os.path.join(DATA, f"{gid}.json")
-    if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            hist = json.load(f)
-    else:
-        hist = {"dates": [], "cards": {}}
 
-    dates = hist["dates"]
-    if dates and dates[-1] == today:
-        idx = len(dates) - 1  # chạy lại trong ngày -> ghi đè
-    else:
-        dates.append(today)
-        idx = len(dates) - 1
-    n = len(dates)
+def update_set(cat, group, today, force_products):
+    gid = group["groupId"]
+    meta_path = os.path.join(DATA, "sets", f"{gid}.json")
+    meta = read_json(meta_path)
 
-    cards = hist["cards"]
-    for c in cards.values():  # đảm bảo mọi thẻ có đủ độ dài lịch sử
-        c["p"] += [None] * (n - len(c["p"]))
+    prices = get(f"{BASE}/{cat}/{gid}/prices")
+    new_ids = {str(p["productId"]) for p in prices} - set((meta or {}).get("products", {}))
+    if meta is None or force_products or new_ids:
+        meta = build_meta(group, get(f"{BASE}/{cat}/{gid}/products"))
+        write_json(meta_path, meta)
 
+    day = {}
     for pr in prices:
-        m = meta.get(pr["productId"])
-        if not m:
+        if str(pr["productId"]) not in meta["products"]:
             continue
-        variant = pr.get("subTypeName") or "Normal"
-        key = f'{pr["productId"]}-{variant}'
-        c = cards.get(key)
-        if not c:
-            c = cards[key] = {"p": [None] * n}
-        c.update(m)
-        c["id"] = pr["productId"]
-        c["variant"] = variant
-        c["low"] = pr.get("lowPrice")
-        c["mid"] = pr.get("midPrice")
-        c["high"] = pr.get("highPrice")
-        c["p"][idx] = pr.get("marketPrice")
-
-    hist.update({
+        vals = [pr.get("marketPrice"), pr.get("lowPrice"), pr.get("midPrice"), pr.get("highPrice")]
+        if all(v is None for v in vals):
+            continue
+        day[f'{pr["productId"]}-{pr.get("subTypeName") or "Normal"}'] = vals
+    if day:
+        write_json(os.path.join(DATA, "prices", today, f"{gid}.json"), day)
+    return {
         "groupId": gid,
         "name": group["name"],
         "abbr": group.get("abbreviation", ""),
         "publishedOn": group.get("publishedOn", "")[:10],
-        "updated": datetime.now(VN_TZ).strftime("%Y-%m-%d %H:%M"),
-        "dates": dates,
-        "cards": dict(sorted(cards.items(), key=lambda kv: (num_key(kv[1].get("number")), kv[0]))),
-    })
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(hist, f, ensure_ascii=False, separators=(",", ":"))
-    print(f"OK {group['name']} ({gid}): {len(cards)} thẻ/biến thể, {n} ngày")
-    return {k: hist[k] for k in ("groupId", "name", "abbr", "publishedOn", "updated")} | {"count": len(cards)}
+        "supplemental": bool(group.get("isSupplemental")),
+        "count": len(meta["products"]),
+        "priced": len(day),
+    }
 
 
 def main():
-    with open(os.path.join(ROOT, "config.json"), encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = read_json(os.path.join(ROOT, "config.json"), {})
     cat = cfg.get("categoryId", 3)
-    today = datetime.now(VN_TZ).strftime("%Y-%m-%d")
+    now = datetime.now(VN_TZ)
+    today = now.strftime("%Y-%m-%d")
     os.makedirs(DATA, exist_ok=True)
 
     groups = get(f"{BASE}/{cat}/groups")
-    targets = resolve_sets(cfg.get("sets", ["latest"]), groups, today)
+    write_json(os.path.join(DATA, "groups.json"), [
+        {"groupId": g["groupId"], "name": g["name"], "publishedOn": g.get("publishedOn", "")[:10],
+         "supplemental": g.get("isSupplemental", False)}
+        for g in sorted(groups, key=lambda x: x.get("publishedOn", ""), reverse=True)], indent=0)
 
-    # Danh sách mọi set (để tra tên/groupId chính xác khi muốn thêm set)
-    with open(os.path.join(DATA, "groups.json"), "w", encoding="utf-8") as f:
-        rows = sorted(groups, key=lambda x: x.get("publishedOn", ""), reverse=True)
-        json.dump([{"groupId": g["groupId"], "name": g["name"], "publishedOn": g.get("publishedOn", "")[:10],
-                    "supplemental": g.get("isSupplemental", False)} for g in rows],
-                  f, ensure_ascii=False, indent=0)
+    targets = resolve_sets(cfg.get("sets", "all"), groups, today)
+    recent = (now - timedelta(days=90)).strftime("%Y-%m-%d")
+    weekly = now.weekday() == 0  # thứ Hai: làm mới thông tin sản phẩm của mọi set
 
-    index_path = os.path.join(DATA, "index.json")
-    index = {}
-
-    failed = 0
-    for g in targets:
+    sets, failed = [], 0
+    for i, g in enumerate(targets, 1):
         try:
-            index[g["groupId"]] = update_set(cat, g, today)
-        except Exception as e:  # một set lỗi không làm hỏng cả lần chạy
+            info = update_set(cat, g, today, weekly or g.get("publishedOn", "")[:10] >= recent)
+            sets.append(info)
+            print(f"[{i}/{len(targets)}] {g['name']}: {info['priced']} giá")
+        except Exception as e:
             failed += 1
-            print(f"!! Lỗi set {g['name']}: {e}", file=sys.stderr)
+            print(f"!! [{i}/{len(targets)}] Lỗi set {g['name']}: {e}", file=sys.stderr)
+            old = read_json(os.path.join(DATA, "sets", f"{g['groupId']}.json"))
+            if old:  # vẫn giữ set trên web dù hôm nay lỗi
+                sets.append({k: old[k] for k in ("groupId", "name", "abbr", "publishedOn")}
+                            | {"supplemental": bool(g.get("isSupplemental")),
+                               "count": len(old["products"]), "priced": 0})
 
-    sets = list(index.values())  # giữ đúng thứ tự trong config.json
-    with open(index_path, "w", encoding="utf-8") as f:
-        json.dump({
-            "sets": sets,
-            "usdToVnd": cfg.get("usdToVnd", 26500),
-            "defaultRarities": cfg.get("defaultRarities", []),
-        }, f, ensure_ascii=False, indent=1)
-    if failed and failed == len(targets):
+    price_dir = os.path.join(DATA, "prices")
+    dates = sorted(d for d in os.listdir(price_dir)
+                   if re.match(r"\d{4}-\d{2}-\d{2}$", d)) if os.path.isdir(price_dir) else []
+    sets.sort(key=lambda s: s.get("publishedOn", ""), reverse=True)
+    write_json(os.path.join(DATA, "index.json"), {
+        "updated": now.strftime("%Y-%m-%d %H:%M"),
+        "dates": dates,
+        "featured": cfg.get("featured", []),
+        "usdToVnd": cfg.get("usdToVnd", 26500),
+        "defaultRarities": cfg.get("defaultRarities", []),
+        "sets": sets,
+    }, indent=0)
+    print(f"Xong: {len(sets)} set, lỗi {failed}")
+    if targets and failed > len(targets) // 2:
         sys.exit(1)
 
 
