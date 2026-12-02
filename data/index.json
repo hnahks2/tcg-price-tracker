@@ -1,12 +1,12 @@
 {
  "sets": [
   {
-   "groupId": 1543,
-   "name": "EX Trainer Kit 1: Latias & Latios",
-   "abbr": "PR",
-   "publishedOn": "2026-12-01",
+   "groupId": 24831,
+   "name": "ME06: Delta Reign",
+   "abbr": "DLR",
+   "publishedOn": "2026-11-06",
    "updated": "2026-12-02 18:26",
-   "count": 20
+   "count": 228
   }
  ],
  "usdToVnd": 26500,
