@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quét thẻ lấy giá</title>
+<meta name="description" content="Chụp ảnh thẻ Pokémon để tra giá TCGplayer và tính tổng giá trị">
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--text:#16181d;--muted:#667085;--line:#e4e7ec;
+  --accent:#2f5bea;--up:#12a150;--down:#d92d20;--chip:#eef1f6;--chip-on:#16181d;--chip-on-text:#fff;--warn:#b54708;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1115;--card:#181b21;--text:#eceef2;--muted:#98a2b3;--line:#2a2f38;
+  --accent:#7c9cff;--up:#32d583;--down:#f97066;--chip:#232730;--chip-on:#eceef2;--chip-on-text:#0f1115;--warn:#fdb022}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:18px;margin:0}
+h2{font-size:15px;margin:22px 0 8px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input,button{font:inherit;color:var(--text)}
+select,input[type=search],input[type=text],input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=search]{flex:1;min-width:180px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn.primary{background:var(--chip-on);color:var(--chip-on-text);border-color:var(--chip-on)}
+.btn.small{padding:3px 9px;font-size:12px}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:22px 12px;text-align:center;background:var(--card);cursor:pointer;margin-top:12px}
+.drop.over{border-color:var(--accent)}
+.drop b{font-size:16px;display:block;margin-bottom:4px}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:18px}
+.stat span{color:var(--muted);font-size:12px}
+.scan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px}
+.scan > img{width:72px;border-radius:6px;object-fit:cover;aspect-ratio:5/7;background:var(--chip)}
+.cands{display:flex;gap:8px;overflow-x:auto;padding:6px 0 2px}
+.cand{flex:0 0 108px;border:1px solid var(--line);border-radius:10px;padding:5px;cursor:pointer;background:var(--bg);text-align:left;color:inherit}
+.cand:hover{border-color:var(--accent)}
+.cand img{width:100%;aspect-ratio:5/7;object-fit:contain;border-radius:4px;background:var(--chip)}
+.cand .n{font-size:11px;font-weight:600;line-height:1.2;margin-top:3px}
+.cand .s{font-size:10px;color:var(--muted);line-height:1.2}
+.cand .p{font-size:12px;font-weight:700;margin-top:2px}
+.warn{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:13px}
+th{font-size:11px;color:var(--muted);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td img{width:40px;border-radius:4px;display:block}
+.qty{display:flex;align-items:center;gap:4px}
+.qty input{width:44px;text-align:center;padding:4px}
+.x{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+@media (max-width:640px){
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{display:grid;grid-template-columns:44px 1fr auto;gap:2px 10px;padding:8px;border-bottom:1px solid var(--line)}
+  td{border:0;padding:0}
+  td.pic{grid-row:span 3}
+  td.nm{grid-column:2/4}
+  td.var{grid-column:2}
+  td.q{grid-column:3}
+  td.unit{display:none}
+  td.tot{grid-column:2}
+  td.del{grid-column:3;text-align:right}
+}
+.hint{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted);margin-top:10px}
+#results .cands{flex-wrap:wrap;overflow:visible}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>📷 Quét thẻ lấy giá</h1>
+    <a href="./">← Bảng giá</a>
+  </div>
+  <div class="muted" id="status">Đang tải dữ liệu…</div>
+
+  <div class="row" style="margin-top:12px">
+    <select id="lot" aria-label="Chọn lô"></select>
+    <button class="btn small" id="newLot">＋ Lô mới</button>
+    <button class="btn small" id="renLot">Đổi tên</button>
+    <button class="btn small" id="delLot">Xóa lô</button>
+  </div>
+
+  <label class="drop" id="drop">
+    <b>📷 Chụp hoặc chọn ảnh thẻ</b>
+    <span class="muted">Chọn nhiều ảnh cùng lúc để quét hàng loạt · mỗi ảnh 1 thẻ, chụp thẳng, thẻ chiếm gần hết khung</span>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+  </label>
+
+  <div class="row" style="margin-top:10px">
+    <input type="search" id="q" placeholder="Hoặc gõ nhanh: tên / số thẻ (vd: mew 152/128, charizard base)">
+  </div>
+  <div id="results"></div>
+
+  <div id="queueWrap" hidden>
+    <h2>Chờ xác nhận <span class="muted" id="qcount"></span></h2>
+    <div id="queue"></div>
+  </div>
+
+  <h2>Lô hiện tại</h2>
+  <div class="totals" id="totals"></div>
+  <div class="row" style="margin:10px 0">
+    <label class="muted">1 USD = <input type="number" id="rate" step="100" min="0" style="width:90px"> đ</label>
+    <button class="btn" id="csv">⬇ Tải file Excel (CSV)</button>
+    <button class="btn" id="toWatch">⭐ Thêm cả lô vào danh sách theo dõi</button>
+  </div>
+  <div id="lotTable"></div>
+
+  <div class="hint">
+    <b>Mẹo quét chính xác:</b> chụp thẳng, đủ sáng, không lóa, thẻ chiếm gần hết khung hình (dọc).
+    Máy đọc <b>số thẻ (vd 152/128)</b> và <b>tên</b> ở góc thẻ để đối chiếu với 33.000+ sản phẩm.
+    Nếu không đúng, bấm “Tìm tay” để gõ. Ảnh chỉ xử lý trên máy bạn, không tải lên đâu cả.
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const img = pid => `https://tcgplayer-cdn.tcgplayer.com/product/${pid}_200w.jpg`;
+const tcgUrl = pid => `https://www.tcgplayer.com/product/${pid}`;
+let index, rows = [], setById = {}, byNum = new Map(), byNumer = new Map(), rate;
+
+// ================= Dữ liệu =================
+const normNum = n => n.toUpperCase().replace(/^([A-Z]*)0+(\d)/, '$1$2');
+const nameKey = s => s.toLowerCase().replace(/\s+-\s+.*$/, '').replace(/\(.*?\)|\[.*?\]/g, ' ');
+const tokens = s => (s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9]+/g) || []);
+
+async function loadData(){
+  index = await (await fetch('data/index.json', {cache: 'no-store'})).json();
+  index.sets.forEach(s => setById[s.groupId] = s);
+  const raw = await (await fetch('data/search.json')).json();
+  rows = raw.map(([pid, gid, name, number, rarity]) => {
+    const r = {pid, gid, name, number, rarity, tok: tokens(nameKey(name))};
+    const m = number.match(/^([A-Z]*\d+)\s*\/\s*([A-Z]*\d+)/i);
+    if (m) {
+      r.a = normNum(m[1]); r.b = normNum(m[2]);
+      const k = r.a + '/' + r.b;
+      (byNum.get(k) || byNum.set(k, []).get(k)).push(r);
+      (byNumer.get(r.a) || byNumer.set(r.a, []).get(r.a)).push(r);
+    } else if (number) {
+      r.a = normNum(number.trim());
+      (byNumer.get(r.a) || byNumer.set(r.a, []).get(r.a)).push(r);
+    }
+    return r;
+  });
+  $('#status').textContent = `${rows.length.toLocaleString('vi-VN')} sản phẩm · giá ngày ${index.dates.at(-1)} · cập nhật ${index.updated}`;
+}
+
+const priceCache = {};
+async function pricesFor(gid){
+  if (priceCache[gid]) return priceCache[gid];
+  for (const d of index.dates.slice(-4).reverse()) {
+    try {
+      const r = await fetch(`data/prices/${d}/${gid}.json`);
+      if (r.ok) return priceCache[gid] = {date: d, p: await r.json()};
+    } catch {}
+  }
+  return priceCache[gid] = {date: null, p: {}};
+}
+// Các phiên bản (Holofoil, Reverse...) + giá Market của 1 sản phẩm
+async function variants(pid, gid){
+  const {p, date} = await pricesFor(gid);
+  const out = Object.entries(p).filter(([k]) => k.startsWith(pid + '-'))
+    .map(([k, v]) => ({v: k.slice(String(pid).length + 1), price: v[0] ?? v[2] ?? v[1]}));
+  const order = ['Holofoil', 'Normal', '1st Edition Holofoil', '1st Edition', 'Unlimited Holofoil', 'Unlimited', 'Reverse Holofoil'];
+  out.sort((a, b) => ((order.indexOf(a.v) + 1) || 99) - ((order.indexOf(b.v) + 1) || 99));
+  return {list: out, date};
+}
+const bestPrice = async r => (await variants(r.pid, r.gid)).list[0]?.price ?? null;
+
+// ================= Đối chiếu =================
+function nameScore(r, words){
+  if (!r.tok.length) return 0;
+  return r.tok.filter(t => t.length >= 2 && words.has(t)).length / r.tok.length;
+}
+function matchText(text){
+  const up = text.toUpperCase().replace(/[Il|\\]/g, '/').replace(/O(?=\d)|(?<=\d)O/g, '0');
+  const words = new Set(tokens(text));
+  const pairs = [...up.matchAll(/([A-Z]{0,3}\d{1,3})\s*\/\s*([A-Z]{0,3}\d{2,3})/g)].map(m => [normNum(m[1]), normNum(m[2])]);
+  const score = new Map();
+  const add = (r, s) => { if (r.rarity !== 'Sealed' && s > (score.get(r) || 0)) score.set(r, s); };
+  for (const [a, b] of pairs) {
+    (byNum.get(a + '/' + b) || []).forEach(r => add(r, 100 + 40 * nameScore(r, words)));
+    (byNumer.get(a) || []).forEach(r => { const ns = nameScore(r, words); if (ns > 0) add(r, 30 + 50 * ns); });
+  }
+  if (score.size < 3 && words.size) {
+    for (const r of rows) {
+      const ns = nameScore(r, words);
+      if (ns >= .99 || (ns >= .5 && r.tok.length >= 2)) add(r, 15 * ns);
+    }
+  }
+  const pub = r => setById[r.gid]?.publishedOn || '';
+  return [...score.entries()].sort((x, y) => y[1] - x[1] || pub(y[0]).localeCompare(pub(x[0]))).slice(0, 10).map(x => x[0]);
+}
+
+function search(q){
+  const parts = tokens(q.replace(/\//g, ' / '));
+  // Số thẻ phải là 1 cụm riêng: "152", "152/128", "TG05" — "30th" không tính là số
+  const numM = q.match(/(?:^|\s)([A-Z]{0,3}\d{1,3})(?:\s*\/\s*([A-Z]{0,3}\d{1,3}))?(?=\s|$)/i);
+  const words = parts.filter(t => !/^\d+$/.test(t) && !(numM && t.toUpperCase() === normNum(numM[1])));
+  const a = numM ? normNum(numM[1]) : null, b = numM?.[2] ? normNum(numM[2]) : null;
+  const setWords = words;
+  const pub = r => setById[r.gid]?.publishedOn || '';
+  const res = rows.filter(r => {
+    if (a && r.a !== a) return false;
+    if (b && r.b !== b) return false;
+    const hay = (r.name + ' ' + (setById[r.gid]?.name || '') + ' ' + r.rarity).toLowerCase();
+    return setWords.every(w => hay.includes(w));
+  });
+  return res.sort((x, y) => pub(y).localeCompare(pub(x))).slice(0, 40);
+}
+
+// ================= OCR =================
+let workerP = null;
+function getWorker(){
+  return workerP ??= Tesseract.createWorker('eng', 1, {
+    workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+    corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1',
+    langPath: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',
+  });
+}
+async function loadImage(file){
+  const url = URL.createObjectURL(file);
+  const im = new Image(); im.src = url; await im.decode();
+  return {im, url};
+}
+// Cắt 1 dải ảnh (tỉ lệ 0..1), phóng to, chuyển xám + tăng tương phản
+function strip(im, y0, y1, targetW = 1400){
+  const w = im.naturalWidth, h = im.naturalHeight;
+  const sy = Math.round(h * y0), sh = Math.round(h * (y1 - y0));
+  const scale = targetW / w;
+  const c = document.createElement('canvas'); c.width = targetW; c.height = Math.max(1, Math.round(sh * scale));
+  const g = c.getContext('2d'); g.drawImage(im, 0, sy, w, sh, 0, 0, c.width, c.height);
+  const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
+  for (let i = 0; i < px.length; i += 4) {
+    let v = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2];
+    v = Math.max(0, Math.min(255, (v - 128) * 1.5 + 128));
+    px[i] = px[i + 1] = px[i + 2] = v;
+  }
+  g.putImageData(d, 0, 0);
+  return c;
+}
+async function ocr(im){
+  const w = await getWorker();
+  let text = '';
+  for (const [a, b] of [[.83, 1], [0, .16]]) text += '\n' + (await w.recognize(strip(im, a, b))).data.text;
+  if (!/\d{1,3}\s*[\/|]\s*\d{2,3}/.test(text)) text += '\n' + (await w.recognize(strip(im, 0, 1, 1000))).data.text;
+  return text;
+}
+
+// ================= Hàng chờ quét =================
+let queue = [], qid = 0;
+async function addFiles(files){
+  files = [...files].filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  for (const f of files) queue.push({id: ++qid, file: f, state: 'wait'});
+  renderQueue();
+  for (const item of queue.filter(x => x.state === 'wait')) {
+    item.state = 'ocr'; renderQueue();
+    try {
+      const {im, url} = await loadImage(item.file);
+      item.url = url;
+      renderQueue();
+      item.text = await ocr(im);
+      item.cands = matchText(item.text);
+      item.state = 'pick';
+    } catch (e) {
+      console.error(e);
+      item.state = 'pick'; item.cands = []; item.err = true;
+    }
+    renderQueue();
+  }
+}
+
+async function candHtml(list, attr){
+  const prices = await Promise.all(list.map(bestPrice));
+  return list.map((r, i) => `<button class="cand" ${attr}="${r.gid}|${r.pid}">
+      <img loading="lazy" src="${img(r.pid)}" alt="">
+      <div class="n">${esc(r.name)}</div>
+      <div class="s">${esc(setById[r.gid]?.name || '')}<br>${r.number ? '#' + esc(r.number) + ' · ' : ''}${esc(r.rarity)}</div>
+      <div class="p">${prices[i] != null ? '$' + prices[i].toFixed(2) : '—'}</div>
+    </button>`).join('');
+}
+
+let rq = 0;
+async function renderQueue(){
+  const my = ++rq;
+  const open = queue.filter(x => x.state !== 'done');
+  $('#queueWrap').hidden = !open.length;
+  $('#qcount').textContent = open.length ? `(${open.length})` : '';
+  const html = await Promise.all(open.map(async it => {
+    let body;
+    if (it.state === 'wait') body = '<div class="muted">Đang chờ…</div>';
+    else if (it.state === 'ocr') body = '<div class="muted">🔎 Đang đọc chữ trên thẻ… (lần đầu tải bộ đọc ~10MB)</div>';
+    else {
+      const list = it.manual ?? it.cands;
+      body = (list.length
+        ? `<div class="muted">${it.manual ? 'Kết quả tìm tay' : 'Bấm vào thẻ đúng'}:</div><div class="cands">${await candHtml(list, `data-pick="${it.id}" data-r`)}</div>`
+        : `<div class="warn">${it.err ? 'Không đọc được ảnh.' : 'Không nhận ra thẻ.'} Gõ tên hoặc số thẻ bên dưới.</div>`)
+        + `<div class="row" style="margin-top:6px"><input type="search" placeholder="Tìm tay: tên / số thẻ" data-find="${it.id}" value="${esc(it.q || '')}">
+           <button class="btn small" data-skip="${it.id}">Bỏ ảnh</button></div>`;
+    }
+    return `<div class="scan">${it.url ? `<img src="${it.url}" alt="">` : '<img alt="">'}<div>${body}</div></div>`;
+  }));
+  if (my !== rq) return;
+  const focused = document.activeElement?.dataset?.find;
+  $('#queue').innerHTML = html.join('');
+  if (focused) { const el = $(`[data-find="${focused}"]`); el?.focus(); el?.setSelectionRange(el.value.length, el.value.length); }
+}
+
+// ================= Lô =================
+let lots = store.get('lots', null);
+if (!lots?.list?.length) lots = {cur: 1, list: [{id: 1, name: 'Lô 1', items: []}]};
+const lot = () => lots.list.find(l => l.id === lots.cur) || lots.list[0];
+const saveLots = () => store.set('lots', lots);
+
+function fillLots(){
+  $('#lot').innerHTML = lots.list.map(l => `<option value="${l.id}">${esc(l.name)} (${l.items.reduce((s, i) => s + i.qty, 0)})</option>`).join('');
+  $('#lot').value = lot().id;
+}
+
+async function addToLot(gid, pid){
+  const {list} = await variants(pid, gid);
+  const v = list[0]?.v || 'Normal';
+  const L = lot();
+  const ex = L.items.find(i => i.pid === pid && i.v === v);
+  if (ex) ex.qty++; else L.items.unshift({pid, gid, v, qty: 1});
+  saveLots(); renderLot();
+}
+
+async function lotRows(){
+  const L = lot();
+  return Promise.all(L.items.map(async (it, i) => {
+    const r = rows.find(x => x.pid === it.pid) || {name: '?', number: '', rarity: ''};
+    const {list, date} = await variants(it.pid, it.gid);
+    const price = list.find(x => x.v === it.v)?.price ?? null;
+    return {...it, i, r, list, date, price, total: price == null ? null : price * it.qty};
+  }));
+}
+
+const usd = v => v == null ? '—' : '$' + v.toFixed(2);
+const vnd = v => v == null ? '' : Math.round(v * rate).toLocaleString('vi-VN') + 'đ';
+let rl = 0;
+async function renderLot(){
+  const my = ++rl;
+  fillLots();
+  const data = await lotRows();
+  if (my !== rl) return;
+  const qty = data.reduce((s, x) => s + x.qty, 0);
+  const total = data.reduce((s, x) => s + (x.total || 0), 0);
+  const noPrice = data.filter(x => x.price == null).length;
+  const top = [...data].sort((a, b) => (b.price || 0) - (a.price || 0))[0];
+  $('#totals').innerHTML = `
+    <div class="stat"><span>Số thẻ</span><b>${qty}</b><span>${data.length} mã khác nhau</span></div>
+    <div class="stat"><span>Tổng giá trị (Market)</span><b>${usd(total)}</b><span>${vnd(total)}</span></div>
+    <div class="stat"><span>Thẻ giá cao nhất</span><b style="font-size:13px">${top ? esc(top.r.name) + ' · ' + usd(top.price) : '—'}</b></div>
+    ${noPrice ? `<div class="stat"><span>Chưa có giá</span><b class="warn">${noPrice}</b></div>` : ''}`;
+  $('#lotTable').innerHTML = data.length ? `<table>
+    <thead><tr><th></th><th>Sản phẩm</th><th>Loại</th><th>SL</th><th class="num">Đơn giá</th><th class="num">Thành tiền</th><th></th></tr></thead>
+    <tbody>${data.map(x => `<tr>
+      <td class="pic"><img loading="lazy" src="${img(x.pid)}" alt=""></td>
+      <td class="nm"><b>${esc(x.r.name)}</b><div class="muted">${esc(setById[x.gid]?.name || '')}${x.r.number ? ' · #' + esc(x.r.number) : ''} · ${esc(x.r.rarity)}</div></td>
+      <td class="var">${x.list.length > 1
+        ? `<select data-var="${x.i}">${x.list.map(o => `<option value="${esc(o.v)}"${o.v === x.v ? ' selected' : ''}>${esc(o.v)} · ${usd(o.price)}</option>`).join('')}</select>`
+        : `<span class="muted">${esc(x.v)}</span>`}</td>
+      <td class="q"><div class="qty"><button class="btn small" data-dec="${x.i}">−</button><input type="number" min="1" value="${x.qty}" data-qty="${x.i}"><button class="btn small" data-inc="${x.i}">+</button></div></td>
+      <td class="num unit">${usd(x.price)}</td>
+      <td class="num tot"><b>${usd(x.total)}</b><div class="muted">${vnd(x.total)}</div></td>
+      <td class="del"><button class="x" data-del="${x.i}" aria-label="Xóa">×</button></td>
+    </tr>`).join('')}</tbody></table>`
+    : '<div class="muted">Lô đang trống. Quét ảnh hoặc gõ tìm để thêm thẻ.</div>';
+}
+
+async function exportCsv(){
+  const data = await lotRows();
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const head = ['Tên', 'Set', 'Số thẻ', 'Độ hiếm', 'Loại', 'Số lượng', 'Giá Market (USD)', 'Thành tiền (USD)', 'Thành tiền (VNĐ)', 'Ngày giá', 'Link TCGplayer'];
+  const lines = data.map(x => [x.r.name, setById[x.gid]?.name, x.r.number, x.r.rarity, x.v, x.qty,
+    x.price?.toFixed(2), x.total?.toFixed(2), x.total == null ? '' : Math.round(x.total * rate), x.date, tcgUrl(x.pid)].map(q).join(','));
+  const total = data.reduce((s, x) => s + (x.total || 0), 0);
+  lines.push(['TỔNG', '', '', '', '', data.reduce((s, x) => s + x.qty, 0), '', total.toFixed(2), Math.round(total * rate), '', ''].map(q).join(','));
+  const blob = new Blob(['﻿' + [head.map(q).join(','), ...lines].join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `${lot().name.replace(/[^\w\- ]+/g, '_')}_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+}
+
+// ================= Sự kiện =================
+$('#file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+const drop = $('#drop');
+['dragover', 'dragenter'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+let st;
+$('#q').oninput = () => {
+  clearTimeout(st);
+  st = setTimeout(async () => {
+    const q = $('#q').value.trim();
+    $('#results').innerHTML = q.length < 2 ? '' : (await (async () => {
+      const res = search(q);
+      return res.length ? `<div class="cands">${await candHtml(res, 'data-add')}</div>` : '<div class="muted">Không tìm thấy.</div>';
+    })());
+  }, 250);
+};
+document.body.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.add) { const [g, p] = d.add.split('|').map(Number); await addToLot(g, p); b.style.borderColor = 'var(--up)'; }
+  if (d.pick) {
+    const [g, p] = d.r.split('|').map(Number);
+    await addToLot(g, p);
+    queue.find(x => x.id == d.pick).state = 'done'; renderQueue();
+  }
+  if (d.skip) { queue.find(x => x.id == d.skip).state = 'done'; renderQueue(); }
+  const L = lot();
+  if (d.inc) { L.items[d.inc].qty++; saveLots(); renderLot(); }
+  if (d.dec) { const it = L.items[d.dec]; it.qty > 1 ? it.qty-- : L.items.splice(d.dec, 1); saveLots(); renderLot(); }
+  if (d.del) { L.items.splice(d.del, 1); saveLots(); renderLot(); }
+});
+document.body.addEventListener('change', e => {
+  const d = e.target.dataset, L = lot();
+  if (d.var) { L.items[d.var].v = e.target.value; saveLots(); renderLot(); }
+  if (d.qty) { const n = Math.max(1, parseInt(e.target.value) || 1); L.items[d.qty].qty = n; saveLots(); renderLot(); }
+});
+let ft;
+document.body.addEventListener('input', e => {
+  const id = e.target.dataset.find; if (!id) return;
+  clearTimeout(ft);
+  ft = setTimeout(() => {
+    const it = queue.find(x => x.id == id);
+    it.q = e.target.value;
+    it.manual = it.q.trim().length >= 2 ? search(it.q) : null;
+    renderQueue();
+  }, 300);
+});
+$('#lot').onchange = () => { lots.cur = +$('#lot').value; saveLots(); renderLot(); };
+$('#newLot').onclick = () => {
+  const name = prompt('Tên lô mới (vd: Lô khách A, Hàng nhập 12/2):', `Lô ${lots.list.length + 1}`);
+  if (!name) return;
+  const id = Math.max(...lots.list.map(l => l.id)) + 1;
+  lots.list.push({id, name, items: []}); lots.cur = id; saveLots(); renderLot();
+};
+$('#renLot').onclick = () => { const n = prompt('Tên mới:', lot().name); if (n) { lot().name = n; saveLots(); fillLots(); } };
+$('#delLot').onclick = () => {
+  if (!confirm(`Xóa "${lot().name}"? Không hoàn tác được.`)) return;
+  lots.list = lots.list.filter(l => l.id !== lot().id);
+  if (!lots.list.length) lots.list = [{id: 1, name: 'Lô 1', items: []}];
+  lots.cur = lots.list[0].id; saveLots(); renderLot();
+};
+$('#csv').onclick = exportCsv;
+$('#toWatch').onclick = async () => {
+  const w = new Set(store.get('watch', []));
+  const before = w.size;
+  for (const it of lot().items) w.add(`${it.gid}|${it.pid}-${it.v}`);
+  store.set('watch', [...w]);
+  alert(`Đã thêm ${w.size - before} sản phẩm vào ⭐ Danh sách của tôi.`);
+};
+$('#rate').oninput = () => { rate = +$('#rate').value || 0; store.set('rate', rate); renderLot(); };
+
+(async () => {
+  try { await loadData(); }
+  catch { $('#status').textContent = 'Không tải được dữ liệu.'; return; }
+  rate = store.get('rate', index.usdToVnd || 26500);
+  $('#rate').value = rate;
+  renderLot();
+})();
+</script>
+</body>
+</html>

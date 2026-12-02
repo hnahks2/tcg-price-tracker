@@ -160,6 +160,19 @@ def update_set(cat, group, today, force_products):
     }
 
 
+def build_search():
+    """data/search.json: [productId, groupId, tên, số thẻ, độ hiếm] của mọi sản phẩm — dùng cho trang quét thẻ."""
+    rows = []
+    sets_dir = os.path.join(DATA, "sets")
+    for fn in sorted(os.listdir(sets_dir)) if os.path.isdir(sets_dir) else []:
+        meta = read_json(os.path.join(sets_dir, fn))
+        for pid, p in meta["products"].items():
+            rows.append([int(pid), meta["groupId"], p["name"], p["number"], p["rarity"]])
+    rows.sort()
+    write_json(os.path.join(DATA, "search.json"), rows)
+    return len(rows)
+
+
 def main():
     cfg = read_json(os.path.join(ROOT, "config.json"), {})
     cat = cfg.get("categoryId", 3)
@@ -204,7 +217,7 @@ def main():
         "defaultRarities": cfg.get("defaultRarities", []),
         "sets": sets,
     }, indent=0)
-    print(f"Xong: {len(sets)} set, lỗi {failed}")
+    print(f"Xong: {len(sets)} set, lỗi {failed}, tra cứu {build_search()} sản phẩm")
     if targets and failed > len(targets) // 2:
         sys.exit(1)
 
