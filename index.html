@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theo dõi giá TCG</title>
+<meta name="description" content="Theo dõi giá TCGplayer hằng ngày">
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--text:#16181d;--muted:#667085;--line:#e4e7ec;
+  --accent:#2f5bea;--up:#12a150;--down:#d92d20;--chip:#eef1f6;--chip-on:#16181d;--chip-on-text:#fff;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1115;--card:#181b21;--text:#eceef2;--muted:#98a2b3;--line:#2a2f38;
+  --accent:#7c9cff;--up:#32d583;--down:#f97066;--chip:#232730;--chip-on:#eceef2;--chip-on-text:#0f1115}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 16px}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:18px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+select,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+input[type=search]{flex:1;min-width:140px}
+#rate{width:90px}
+label.rate{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:0;border-radius:999px;padding:5px 11px;background:var(--chip);color:var(--text);font:inherit;font-size:12px;cursor:pointer}
+.chip.on{background:var(--chip-on);color:var(--chip-on-text)}
+main{padding:14px 16px 40px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:18px}
+.stat span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.c:hover{border-color:var(--accent)}
+.c img{width:100%;aspect-ratio:5/7;object-fit:contain;background:var(--chip)}
+.c .b{padding:8px 10px 10px;display:flex;flex-direction:column;gap:3px}
+.nm{font-weight:600;font-size:13px;line-height:1.25}
+.meta{color:var(--muted);font-size:11px}
+.px{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-top:2px}
+.usd{font-size:16px;font-weight:700}
+.vnd{color:var(--muted);font-size:11px}
+.chg{display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--chip);font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--text);width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px}
+.dlg img{width:100%;border-radius:8px}
+@media (max-width:560px){.dlg{grid-template-columns:1fr}.dlg img{max-width:220px;margin:0 auto;display:block}}
+.close{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+td{padding:4px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+svg text{fill:var(--muted);font-size:10px}
+a{color:var(--accent)}
+.ranges{display:flex;gap:6px;margin:8px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>📈 Theo dõi giá TCG</h1>
+  <div class="sub" id="sub">Đang tải…</div>
+  <div class="bar">
+    <select id="set" aria-label="Chọn set"></select>
+    <input type="search" id="q" placeholder="Tìm tên thẻ hoặc số thẻ…">
+    <select id="sort" aria-label="Sắp xếp">
+      <option value="price">Giá cao → thấp</option>
+      <option value="d1">Tăng mạnh nhất (1 ngày)</option>
+      <option value="d7">Tăng mạnh nhất (7 ngày)</option>
+      <option value="d30">Tăng mạnh nhất (30 ngày)</option>
+      <option value="-d7">Giảm mạnh nhất (7 ngày)</option>
+      <option value="num">Theo số thẻ</option>
+    </select>
+    <label class="rate">1 USD =<input type="number" id="rate" step="100" min="0">đ</label>
+  </div>
+  <div class="chips" id="chips"></div>
+</div></header>
+
+<main class="wrap">
+  <div class="summary" id="summary"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let index, data, cards = [], rarities = new Set(), rate;
+
+const usd = v => v == null ? '—' : '$' + v.toFixed(2);
+const vnd = v => v == null ? '' : Math.round(v * rate / 1000).toLocaleString('vi-VN') + 'k đ';
+function lastVal(p){ for (let i = p.length - 1; i >= 0; i--) if (p[i] != null) return [p[i], i]; return [null, -1]; }
+function change(p, days){
+  const [now, i] = lastVal(p);
+  if (now == null) return null;
+  const j = i - days;
+  if (j < 0) return null;
+  let old = null;
+  for (let k = j; k < i; k++) if (p[k] != null) { old = p[k]; break; }
+  if (!old) return null;
+  return (now - old) / old * 100;
+}
+const pct = v => v == null ? '' : `<span class="tag ${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '▲' : v < 0 ? '▼' : ''}${Math.abs(v).toFixed(1)}%</span>`;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function init(){
+  try {
+    index = await (await fetch('data/index.json', {cache:'no-store'})).json();
+  } catch {
+    $('#sub').textContent = 'Chưa có dữ liệu. Hãy chạy "Cập nhật giá hằng ngày" trong tab Actions trên GitHub.';
+    return;
+  }
+  rate = store.get('rate', index.usdToVnd || 26500);
+  $('#rate').value = rate;
+  $('#set').innerHTML = index.sets.map(s => `<option value="${s.groupId}">${esc(s.name)}</option>`).join('');
+  const saved = store.get('set', null);
+  if (saved && index.sets.some(s => s.groupId == saved)) $('#set').value = saved;
+  $('#sort').value = store.get('sort', 'price');
+  await loadSet();
+}
+
+async function loadSet(){
+  const gid = $('#set').value;
+  store.set('set', gid);
+  data = await (await fetch(`data/${gid}.json`, {cache:'no-store'})).json();
+  cards = Object.entries(data.cards).map(([key, c]) => {
+    const [now] = lastVal(c.p);
+    return {...c, key, now, d1: change(c.p, 1), d7: change(c.p, 7), d30: change(c.p, 30)};
+  });
+  const all = [...new Set(cards.map(c => c.rarity))].sort();
+  const savedR = store.get('rar:' + gid, null);
+  rarities = new Set(savedR ?? all.filter(r => (index.defaultRarities || []).includes(r)));
+  if (!rarities.size) rarities = new Set(all);
+  $('#chips').innerHTML = all.map(r => `<button class="chip${rarities.has(r) ? ' on' : ''}" data-r="${esc(r)}">${esc(r)}</button>`).join('')
+    + `<button class="chip" data-r="*">Tất cả</button>`;
+  $('#sub').textContent = `${data.name} · cập nhật ${data.updated} · ${data.dates.length} ngày dữ liệu`;
+  render();
+}
+
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const sort = $('#sort').value;
+  let list = cards.filter(c => rarities.has(c.rarity) && (!q || c.name.toLowerCase().includes(q) || c.number.toLowerCase().includes(q)));
+  const by = {
+    price: (a, b) => (b.now ?? -1) - (a.now ?? -1),
+    num: (a, b) => parseInt(a.number) - parseInt(b.number),
+    d1: (a, b) => (b.d1 ?? -1e9) - (a.d1 ?? -1e9),
+    d7: (a, b) => (b.d7 ?? -1e9) - (a.d7 ?? -1e9),
+    d30: (a, b) => (b.d30 ?? -1e9) - (a.d30 ?? -1e9),
+    '-d7': (a, b) => (a.d7 ?? 1e9) - (b.d7 ?? 1e9),
+  };
+  list.sort(by[sort]);
+
+  const total = list.reduce((s, c) => s + (c.now || 0), 0);
+  const ups = list.filter(c => c.d1 > 0).length, downs = list.filter(c => c.d1 < 0).length;
+  const top = [...list].filter(c => c.d7 != null).sort(by.d7)[0];
+  $('#summary').innerHTML = `
+    <div class="stat"><span>Số thẻ đang lọc</span><b>${list.length}</b></div>
+    <div class="stat"><span>Tổng giá trị 1 bộ</span><b>${usd(total)}</b><span>${vnd(total)}</span></div>
+    <div class="stat"><span>Hôm nay</span><b><span class="up">▲${ups}</span> · <span class="down">▼${downs}</span></b></div>
+    <div class="stat"><span>Tăng mạnh nhất 7 ngày</span><b style="font-size:13px">${top ? esc(top.name) + ' ' + pct(top.d7) : '—'}</b></div>`;
+
+  $('#grid').innerHTML = list.length ? list.map(c => `
+    <div class="c" data-k="${esc(c.key)}">
+      <img loading="lazy" src="${esc(c.img)}" alt="${esc(c.name)}">
+      <div class="b">
+        <div class="nm">${esc(c.name)}</div>
+        <div class="meta">#${esc(c.number)} · ${esc(c.rarity)}${c.variant !== 'Normal' && c.variant !== 'Holofoil' ? ' · ' + esc(c.variant) : ''}</div>
+        <div class="px"><span class="usd">${usd(c.now)}</span><span class="vnd">${vnd(c.now)}</span></div>
+        <div class="chg">${c.d1 != null ? '<span class="meta">1N</span>' + pct(c.d1) : ''}${c.d7 != null ? '<span class="meta">7N</span>' + pct(c.d7) : ''}</div>
+      </div>
+    </div>`).join('') : '<div class="empty">Không có thẻ nào khớp bộ lọc.</div>';
+}
+
+function chart(c, days){
+  const pts = data.dates.map((d, i) => [d, c.p[i]]).slice(-days).filter(x => x[1] != null);
+  if (pts.length < 2) return '<p class="meta">Cần ít nhất 2 ngày dữ liệu để vẽ biểu đồ.</p>';
+  const W = 440, H = 180, L = 44, R = 8, T = 10, B = 22;
+  const vs = pts.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs), pad = (hi - lo) * .1 || hi * .05 || 1;
+  const y0 = lo - pad, y1 = hi + pad;
+  const x = i => L + i * (W - L - R) / (pts.length - 1), y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p[1]).toFixed(1)).join('');
+  const color = vs[vs.length - 1] >= vs[0] ? 'var(--up)' : 'var(--down)';
+  const ticks = [y0 + pad, (y0 + y1) / 2, y1 - pad];
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Biểu đồ giá">
+    ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 4}" y="${y(t) + 3}" text-anchor="end">$${t.toFixed(2)}</text>`).join('')}
+    <path d="${path}" fill="none" stroke="${color}" stroke-width="2"/>
+    <text x="${L}" y="${H - 6}">${pts[0][0].slice(5)}</text>
+    <text x="${W - R}" y="${H - 6}" text-anchor="end">${pts[pts.length - 1][0].slice(5)}</text>
+  </svg>`;
+}
+
+function openCard(key, days = store.get('days', 30)){
+  const c = cards.find(x => x.key === key);
+  if (!c) return;
+  const big = c.img.replace('_200w', '_400w');
+  $('#dlg').innerHTML = `<div style="position:relative">
+    <button class="close" aria-label="Đóng">×</button>
+    <div class="dlg">
+      <img src="${esc(big)}" alt="${esc(c.name)}">
+      <div>
+        <div class="nm" style="font-size:16px">${esc(c.name)}</div>
+        <div class="meta">#${esc(c.number)} · ${esc(c.rarity)} · ${esc(c.variant)}</div>
+        <div class="px" style="justify-content:flex-start;gap:10px"><span class="usd" style="font-size:22px">${usd(c.now)}</span><span class="vnd" style="font-size:13px">${vnd(c.now)}</span></div>
+        <div class="ranges">${[7, 30, 90, 3650].map(d => `<button class="chip${d == days ? ' on' : ''}" data-days="${d}">${d === 3650 ? 'Tất cả' : d + ' ngày'}</button>`).join('')}</div>
+        ${chart(c, days)}
+        <table>
+          <tr><td>Thay đổi 1 / 7 / 30 ngày</td><td>${pct(c.d1) || '—'} ${pct(c.d7) || '—'} ${pct(c.d30) || '—'}</td></tr>
+          <tr><td>Low / Mid / High</td><td>${usd(c.low)} / ${usd(c.mid)} / ${usd(c.high)}</td></tr>
+        </table>
+        <p><a href="${esc(c.url)}" target="_blank" rel="noopener">Xem trên TCGplayer ↗</a></p>
+      </div>
+    </div></div>`;
+  $('#dlg').dataset.k = key;
+  if (!$('#dlg').open) $('#dlg').showModal();
+}
+
+$('#set').onchange = loadSet;
+$('#q').oninput = render;
+$('#sort').onchange = () => { store.set('sort', $('#sort').value); render(); };
+$('#rate').oninput = () => { rate = +$('#rate').value || 0; store.set('rate', rate); render(); };
+$('#chips').onclick = e => {
+  const r = e.target.dataset.r; if (r == null) return;
+  if (r === '*') rarities = new Set(cards.map(c => c.rarity));
+  else rarities.has(r) ? rarities.delete(r) : rarities.add(r);
+  store.set('rar:' + data.groupId, [...rarities]);
+  document.querySelectorAll('#chips .chip').forEach(b => b.classList.toggle('on', rarities.has(b.dataset.r)));
+  render();
+};
+$('#grid').onclick = e => { const el = e.target.closest('.c'); if (el) openCard(el.dataset.k); };
+$('#dlg').onclick = e => {
+  if (e.target === $('#dlg') || e.target.classList.contains('close')) return $('#dlg').close();
+  const d = e.target.dataset.days; if (d) { store.set('days', +d); openCard($('#dlg').dataset.k, +d); }
+};
+init();
+</script>
+</body>
+</html>
