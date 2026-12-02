@@ -1,1334 +1,1334 @@
 [
 {
-"groupId": 24955,
-"name": "ME07: Flowing Fists",
-"publishedOn": "2027-02-06",
-"supplemental": false
+"groupId":24955,
+"name":"ME07: Flowing Fists",
+"publishedOn":"2027-02-06",
+"supplemental":false
 },
 {
-"groupId": 1543,
-"name": "EX Trainer Kit 1: Latias & Latios",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1543,
+"name":"EX Trainer Kit 1: Latias & Latios",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1542,
-"name": "EX Trainer Kit 2: Plusle & Minun",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1542,
+"name":"EX Trainer Kit 2: Plusle & Minun",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1423,
-"name": "Nintendo Promos",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1423,
+"name":"Nintendo Promos",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1422,
-"name": "POP Series 1",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1422,
+"name":"POP Series 1",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1447,
-"name": "POP Series 2",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1447,
+"name":"POP Series 2",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1442,
-"name": "POP Series 3",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1442,
+"name":"POP Series 3",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1452,
-"name": "POP Series 4",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1452,
+"name":"POP Series 4",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1439,
-"name": "POP Series 5",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1439,
+"name":"POP Series 5",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1432,
-"name": "POP Series 6",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1432,
+"name":"POP Series 6",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1414,
-"name": "POP Series 7",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1414,
+"name":"POP Series 7",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1450,
-"name": "POP Series 8",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1450,
+"name":"POP Series 8",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1446,
-"name": "POP Series 9",
-"publishedOn": "2026-12-01",
-"supplemental": false
+"groupId":1446,
+"name":"POP Series 9",
+"publishedOn":"2026-12-01",
+"supplemental":false
 },
 {
-"groupId": 1938,
-"name": "Alternate Art Promos",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":1938,
+"name":"Alternate Art Promos",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 2289,
-"name": "Blister Exclusives",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":2289,
+"name":"Blister Exclusives",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 2175,
-"name": "Burger King Promos",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":2175,
+"name":"Burger King Promos",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 2776,
-"name": "First Partner Pack",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":2776,
+"name":"First Partner Pack",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 2374,
-"name": "Miscellaneous Cards & Products",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":2374,
+"name":"Miscellaneous Cards & Products",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 2205,
-"name": "Pikachu World Collection Promos",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":2205,
+"name":"Pikachu World Collection Promos",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 2332,
-"name": "Professor Program Promos",
-"publishedOn": "2026-12-01",
-"supplemental": true
+"groupId":2332,
+"name":"Professor Program Promos",
+"publishedOn":"2026-12-01",
+"supplemental":true
 },
 {
-"groupId": 24831,
-"name": "ME06: Delta Reign",
-"publishedOn": "2026-11-06",
-"supplemental": false
+"groupId":24831,
+"name":"ME06: Delta Reign",
+"publishedOn":"2026-11-06",
+"supplemental":false
 },
 {
-"groupId": 24938,
-"name": "McDonald's Promos 2026",
-"publishedOn": "2026-11-06",
-"supplemental": true
+"groupId":24938,
+"name":"McDonald's Promos 2026",
+"publishedOn":"2026-11-06",
+"supplemental":true
 },
 {
-"groupId": 24722,
-"name": "ME: 30th Celebration",
-"publishedOn": "2026-09-16",
-"supplemental": false
+"groupId":24722,
+"name":"ME: 30th Celebration",
+"publishedOn":"2026-09-16",
+"supplemental":false
 },
 {
-"groupId": 24837,
-"name": "ME: 30th Celebration Classic Collection",
-"publishedOn": "2026-09-16",
-"supplemental": true
+"groupId":24837,
+"name":"ME: 30th Celebration Classic Collection",
+"publishedOn":"2026-09-16",
+"supplemental":true
 },
 {
-"groupId": 24688,
-"name": "ME05: Pitch Black",
-"publishedOn": "2026-07-17",
-"supplemental": false
+"groupId":24688,
+"name":"ME05: Pitch Black",
+"publishedOn":"2026-07-17",
+"supplemental":false
 },
 {
-"groupId": 24655,
-"name": "ME04: Chaos Rising",
-"publishedOn": "2026-05-22",
-"supplemental": false
+"groupId":24655,
+"name":"ME04: Chaos Rising",
+"publishedOn":"2026-05-22",
+"supplemental":false
 },
 {
-"groupId": 24584,
-"name": "First Partner Collection 2026",
-"publishedOn": "2026-03-30",
-"supplemental": false
+"groupId":24584,
+"name":"First Partner Collection 2026",
+"publishedOn":"2026-03-30",
+"supplemental":false
 },
 {
-"groupId": 24587,
-"name": "ME03: Perfect Order",
-"publishedOn": "2026-03-27",
-"supplemental": false
+"groupId":24587,
+"name":"ME03: Perfect Order",
+"publishedOn":"2026-03-27",
+"supplemental":false
 },
 {
-"groupId": 24541,
-"name": "ME: Ascended Heroes",
-"publishedOn": "2026-01-30",
-"supplemental": false
+"groupId":24541,
+"name":"ME: Ascended Heroes",
+"publishedOn":"2026-01-30",
+"supplemental":false
 },
 {
-"groupId": 24529,
-"name": "Player Placement Trainer Promos",
-"publishedOn": "2026-01-02",
-"supplemental": false
+"groupId":24529,
+"name":"Player Placement Trainer Promos",
+"publishedOn":"2026-01-02",
+"supplemental":false
 },
 {
-"groupId": 24448,
-"name": "ME02: Phantasmal Flames",
-"publishedOn": "2025-11-14",
-"supplemental": false
+"groupId":24448,
+"name":"ME02: Phantasmal Flames",
+"publishedOn":"2025-11-14",
+"supplemental":false
 },
 {
-"groupId": 24451,
-"name": "ME: Mega Evolution Promo",
-"publishedOn": "2025-09-26",
-"supplemental": false
+"groupId":24451,
+"name":"ME: Mega Evolution Promo",
+"publishedOn":"2025-09-26",
+"supplemental":false
 },
 {
-"groupId": 24380,
-"name": "ME01: Mega Evolution",
-"publishedOn": "2025-09-26",
-"supplemental": false
+"groupId":24380,
+"name":"ME01: Mega Evolution",
+"publishedOn":"2025-09-26",
+"supplemental":false
 },
 {
-"groupId": 24461,
-"name": "MEE: Mega Evolution Energies",
-"publishedOn": "2025-09-26",
-"supplemental": false
+"groupId":24461,
+"name":"MEE: Mega Evolution Energies",
+"publishedOn":"2025-09-26",
+"supplemental":false
 },
 {
-"groupId": 24325,
-"name": "SV: Black Bolt",
-"publishedOn": "2025-07-18",
-"supplemental": false
+"groupId":24325,
+"name":"SV: Black Bolt",
+"publishedOn":"2025-07-18",
+"supplemental":false
 },
 {
-"groupId": 24326,
-"name": "SV: White Flare",
-"publishedOn": "2025-07-18",
-"supplemental": false
+"groupId":24326,
+"name":"SV: White Flare",
+"publishedOn":"2025-07-18",
+"supplemental":false
 },
 {
-"groupId": 24269,
-"name": "SV10: Destined Rivals",
-"publishedOn": "2025-05-30",
-"supplemental": false
+"groupId":24269,
+"name":"SV10: Destined Rivals",
+"publishedOn":"2025-05-30",
+"supplemental":false
 },
 {
-"groupId": 24073,
-"name": "SV09: Journey Together",
-"publishedOn": "2025-03-28",
-"supplemental": false
+"groupId":24073,
+"name":"SV09: Journey Together",
+"publishedOn":"2025-03-28",
+"supplemental":false
 },
 {
-"groupId": 24163,
-"name": "McDonald's Promos 2024",
-"publishedOn": "2025-01-21",
-"supplemental": false
+"groupId":24163,
+"name":"McDonald's Promos 2024",
+"publishedOn":"2025-01-21",
+"supplemental":false
 },
 {
-"groupId": 23821,
-"name": "SV: Prismatic Evolutions",
-"publishedOn": "2025-01-17",
-"supplemental": false
+"groupId":23821,
+"name":"SV: Prismatic Evolutions",
+"publishedOn":"2025-01-17",
+"supplemental":false
 },
 {
-"groupId": 23651,
-"name": "SV08: Surging Sparks",
-"publishedOn": "2024-11-08",
-"supplemental": false
+"groupId":23651,
+"name":"SV08: Surging Sparks",
+"publishedOn":"2024-11-08",
+"supplemental":false
 },
 {
-"groupId": 23537,
-"name": "SV07: Stellar Crown",
-"publishedOn": "2024-09-13",
-"supplemental": false
+"groupId":23537,
+"name":"SV07: Stellar Crown",
+"publishedOn":"2024-09-13",
+"supplemental":false
 },
 {
-"groupId": 23561,
-"name": "Trick or Trade BOOster Bundle 2024",
-"publishedOn": "2024-08-30",
-"supplemental": false
+"groupId":23561,
+"name":"Trick or Trade BOOster Bundle 2024",
+"publishedOn":"2024-08-30",
+"supplemental":false
 },
 {
-"groupId": 23529,
-"name": "SV: Shrouded Fable",
-"publishedOn": "2024-08-02",
-"supplemental": false
+"groupId":23529,
+"name":"SV: Shrouded Fable",
+"publishedOn":"2024-08-02",
+"supplemental":false
 },
 {
-"groupId": 23520,
-"name": "Battle Academy 2024",
-"publishedOn": "2024-06-21",
-"supplemental": false
+"groupId":23520,
+"name":"Battle Academy 2024",
+"publishedOn":"2024-06-21",
+"supplemental":false
 },
 {
-"groupId": 23473,
-"name": "SV06: Twilight Masquerade",
-"publishedOn": "2024-05-24",
-"supplemental": false
+"groupId":23473,
+"name":"SV06: Twilight Masquerade",
+"publishedOn":"2024-05-24",
+"supplemental":false
 },
 {
-"groupId": 23381,
-"name": "SV05: Temporal Forces",
-"publishedOn": "2024-03-22",
-"supplemental": false
+"groupId":23381,
+"name":"SV05: Temporal Forces",
+"publishedOn":"2024-03-22",
+"supplemental":false
 },
 {
-"groupId": 23353,
-"name": "SV: Paldean Fates",
-"publishedOn": "2024-01-26",
-"supplemental": false
+"groupId":23353,
+"name":"SV: Paldean Fates",
+"publishedOn":"2024-01-26",
+"supplemental":false
 },
 {
-"groupId": 23323,
-"name": "Trading Card Game Classic",
-"publishedOn": "2023-11-17",
-"supplemental": false
+"groupId":23323,
+"name":"Trading Card Game Classic",
+"publishedOn":"2023-11-17",
+"supplemental":false
 },
 {
-"groupId": 23286,
-"name": "SV04: Paradox Rift",
-"publishedOn": "2023-11-03",
-"supplemental": false
+"groupId":23286,
+"name":"SV04: Paradox Rift",
+"publishedOn":"2023-11-03",
+"supplemental":false
 },
 {
-"groupId": 23330,
-"name": "My First Battle",
-"publishedOn": "2023-09-29",
-"supplemental": false
+"groupId":23330,
+"name":"My First Battle",
+"publishedOn":"2023-09-29",
+"supplemental":false
 },
 {
-"groupId": 23237,
-"name": "SV: Scarlet & Violet 151",
-"publishedOn": "2023-09-22",
-"supplemental": false
+"groupId":23237,
+"name":"SV: Scarlet & Violet 151",
+"publishedOn":"2023-09-22",
+"supplemental":false
 },
 {
-"groupId": 23306,
-"name": "McDonald's Promos 2023",
-"publishedOn": "2023-09-12",
-"supplemental": false
+"groupId":23306,
+"name":"McDonald's Promos 2023",
+"publishedOn":"2023-09-12",
+"supplemental":false
 },
 {
-"groupId": 23266,
-"name": "Trick or Trade BOOster Bundle 2023",
-"publishedOn": "2023-09-01",
-"supplemental": false
+"groupId":23266,
+"name":"Trick or Trade BOOster Bundle 2023",
+"publishedOn":"2023-09-01",
+"supplemental":false
 },
 {
-"groupId": 23228,
-"name": "SV03: Obsidian Flames",
-"publishedOn": "2023-08-11",
-"supplemental": false
+"groupId":23228,
+"name":"SV03: Obsidian Flames",
+"publishedOn":"2023-08-11",
+"supplemental":false
 },
 {
-"groupId": 24864,
-"name": "Southeast Asia Exclusives",
-"publishedOn": "2023-08-05",
-"supplemental": false
+"groupId":24864,
+"name":"Southeast Asia Exclusives",
+"publishedOn":"2023-08-05",
+"supplemental":false
 },
 {
-"groupId": 23120,
-"name": "SV02: Paldea Evolved",
-"publishedOn": "2023-06-09",
-"supplemental": false
+"groupId":23120,
+"name":"SV02: Paldea Evolved",
+"publishedOn":"2023-06-09",
+"supplemental":false
 },
 {
-"groupId": 22872,
-"name": "SV: Scarlet & Violet Promo Cards",
-"publishedOn": "2023-03-31",
-"supplemental": false
+"groupId":22872,
+"name":"SV: Scarlet & Violet Promo Cards",
+"publishedOn":"2023-03-31",
+"supplemental":false
 },
 {
-"groupId": 22873,
-"name": "SV01: Scarlet & Violet Base Set",
-"publishedOn": "2023-03-31",
-"supplemental": false
+"groupId":22873,
+"name":"SV01: Scarlet & Violet Base Set",
+"publishedOn":"2023-03-31",
+"supplemental":false
 },
 {
-"groupId": 24382,
-"name": "SVE: Scarlet & Violet Energies",
-"publishedOn": "2023-03-31",
-"supplemental": false
+"groupId":24382,
+"name":"SVE: Scarlet & Violet Energies",
+"publishedOn":"2023-03-31",
+"supplemental":false
 },
 {
-"groupId": 17688,
-"name": "SWSH: Crown Zenith",
-"publishedOn": "2023-01-20",
-"supplemental": false
+"groupId":17688,
+"name":"SWSH: Crown Zenith",
+"publishedOn":"2023-01-20",
+"supplemental":false
 },
 {
-"groupId": 17689,
-"name": "SWSH: Crown Zenith: Galarian Gallery",
-"publishedOn": "2023-01-20",
-"supplemental": false
+"groupId":17689,
+"name":"SWSH: Crown Zenith: Galarian Gallery",
+"publishedOn":"2023-01-20",
+"supplemental":false
 },
 {
-"groupId": 22880,
-"name": "Prize Pack Series Cards",
-"publishedOn": "2022-11-30",
-"supplemental": false
+"groupId":22880,
+"name":"Prize Pack Series Cards",
+"publishedOn":"2022-11-30",
+"supplemental":false
 },
 {
-"groupId": 3170,
-"name": "SWSH12: Silver Tempest",
-"publishedOn": "2022-11-11",
-"supplemental": false
+"groupId":3170,
+"name":"SWSH12: Silver Tempest",
+"publishedOn":"2022-11-11",
+"supplemental":false
 },
 {
-"groupId": 17674,
-"name": "SWSH12: Silver Tempest Trainer Gallery",
-"publishedOn": "2022-11-11",
-"supplemental": false
+"groupId":17674,
+"name":"SWSH12: Silver Tempest Trainer Gallery",
+"publishedOn":"2022-11-11",
+"supplemental":false
 },
 {
-"groupId": 3118,
-"name": "SWSH11: Lost Origin",
-"publishedOn": "2022-09-09",
-"supplemental": false
+"groupId":3118,
+"name":"SWSH11: Lost Origin",
+"publishedOn":"2022-09-09",
+"supplemental":false
 },
 {
-"groupId": 3172,
-"name": "SWSH11: Lost Origin Trainer Gallery",
-"publishedOn": "2022-09-09",
-"supplemental": false
+"groupId":3172,
+"name":"SWSH11: Lost Origin Trainer Gallery",
+"publishedOn":"2022-09-09",
+"supplemental":false
 },
 {
-"groupId": 3179,
-"name": "Trick or Trade BOOster Bundle",
-"publishedOn": "2022-09-01",
-"supplemental": false
+"groupId":3179,
+"name":"Trick or Trade BOOster Bundle",
+"publishedOn":"2022-09-01",
+"supplemental":false
 },
 {
-"groupId": 3150,
-"name": "McDonald's Promos 2022",
-"publishedOn": "2022-08-03",
-"supplemental": false
+"groupId":3150,
+"name":"McDonald's Promos 2022",
+"publishedOn":"2022-08-03",
+"supplemental":false
 },
 {
-"groupId": 3064,
-"name": "Pokemon GO",
-"publishedOn": "2022-07-01",
-"supplemental": false
+"groupId":3064,
+"name":"Pokemon GO",
+"publishedOn":"2022-07-01",
+"supplemental":false
 },
 {
-"groupId": 3040,
-"name": "SWSH10: Astral Radiance",
-"publishedOn": "2022-05-27",
-"supplemental": false
+"groupId":3040,
+"name":"SWSH10: Astral Radiance",
+"publishedOn":"2022-05-27",
+"supplemental":false
 },
 {
-"groupId": 3068,
-"name": "SWSH10: Astral Radiance Trainer Gallery",
-"publishedOn": "2022-05-27",
-"supplemental": false
+"groupId":3068,
+"name":"SWSH10: Astral Radiance Trainer Gallery",
+"publishedOn":"2022-05-27",
+"supplemental":false
 },
 {
-"groupId": 3051,
-"name": "Battle Academy 2022",
-"publishedOn": "2022-04-01",
-"supplemental": false
+"groupId":3051,
+"name":"Battle Academy 2022",
+"publishedOn":"2022-04-01",
+"supplemental":false
 },
 {
-"groupId": 2948,
-"name": "SWSH09: Brilliant Stars",
-"publishedOn": "2022-02-25",
-"supplemental": false
+"groupId":2948,
+"name":"SWSH09: Brilliant Stars",
+"publishedOn":"2022-02-25",
+"supplemental":false
 },
 {
-"groupId": 3020,
-"name": "SWSH09: Brilliant Stars Trainer Gallery",
-"publishedOn": "2022-02-25",
-"supplemental": false
+"groupId":3020,
+"name":"SWSH09: Brilliant Stars Trainer Gallery",
+"publishedOn":"2022-02-25",
+"supplemental":false
 },
 {
-"groupId": 2906,
-"name": "SWSH08: Fusion Strike",
-"publishedOn": "2021-11-12",
-"supplemental": false
+"groupId":2906,
+"name":"SWSH08: Fusion Strike",
+"publishedOn":"2021-11-12",
+"supplemental":false
 },
 {
-"groupId": 2867,
-"name": "Celebrations",
-"publishedOn": "2021-10-08",
-"supplemental": false
+"groupId":2867,
+"name":"Celebrations",
+"publishedOn":"2021-10-08",
+"supplemental":false
 },
 {
-"groupId": 2931,
-"name": "Celebrations: Classic Collection",
-"publishedOn": "2021-10-08",
-"supplemental": false
+"groupId":2931,
+"name":"Celebrations: Classic Collection",
+"publishedOn":"2021-10-08",
+"supplemental":false
 },
 {
-"groupId": 2848,
-"name": "SWSH07: Evolving Skies",
-"publishedOn": "2021-08-27",
-"supplemental": false
+"groupId":2848,
+"name":"SWSH07: Evolving Skies",
+"publishedOn":"2021-08-27",
+"supplemental":false
 },
 {
-"groupId": 2807,
-"name": "SWSH06: Chilling Reign",
-"publishedOn": "2021-06-18",
-"supplemental": false
+"groupId":2807,
+"name":"SWSH06: Chilling Reign",
+"publishedOn":"2021-06-18",
+"supplemental":false
 },
 {
-"groupId": 2765,
-"name": "SWSH05: Battle Styles",
-"publishedOn": "2021-03-19",
-"supplemental": false
+"groupId":2765,
+"name":"SWSH05: Battle Styles",
+"publishedOn":"2021-03-19",
+"supplemental":false
 },
 {
-"groupId": 2754,
-"name": "Shining Fates",
-"publishedOn": "2021-02-19",
-"supplemental": false
+"groupId":2754,
+"name":"Shining Fates",
+"publishedOn":"2021-02-19",
+"supplemental":false
 },
 {
-"groupId": 2781,
-"name": "Shining Fates: Shiny Vault",
-"publishedOn": "2021-02-19",
-"supplemental": false
+"groupId":2781,
+"name":"Shining Fates: Shiny Vault",
+"publishedOn":"2021-02-19",
+"supplemental":false
 },
 {
-"groupId": 2782,
-"name": "McDonald's 25th Anniversary Promos",
-"publishedOn": "2021-02-09",
-"supplemental": true
+"groupId":2782,
+"name":"McDonald's 25th Anniversary Promos",
+"publishedOn":"2021-02-09",
+"supplemental":true
 },
 {
-"groupId": 2701,
-"name": "SWSH04: Vivid Voltage",
-"publishedOn": "2020-11-13",
-"supplemental": false
+"groupId":2701,
+"name":"SWSH04: Vivid Voltage",
+"publishedOn":"2020-11-13",
+"supplemental":false
 },
 {
-"groupId": 2685,
-"name": "Champion's Path",
-"publishedOn": "2020-09-25",
-"supplemental": false
+"groupId":2685,
+"name":"Champion's Path",
+"publishedOn":"2020-09-25",
+"supplemental":false
 },
 {
-"groupId": 2675,
-"name": "SWSH03: Darkness Ablaze",
-"publishedOn": "2020-08-14",
-"supplemental": false
+"groupId":2675,
+"name":"SWSH03: Darkness Ablaze",
+"publishedOn":"2020-08-14",
+"supplemental":false
 },
 {
-"groupId": 2686,
-"name": "Battle Academy",
-"publishedOn": "2020-07-31",
-"supplemental": true
+"groupId":2686,
+"name":"Battle Academy",
+"publishedOn":"2020-07-31",
+"supplemental":true
 },
 {
-"groupId": 2626,
-"name": "SWSH02: Rebel Clash",
-"publishedOn": "2020-05-01",
-"supplemental": false
+"groupId":2626,
+"name":"SWSH02: Rebel Clash",
+"publishedOn":"2020-05-01",
+"supplemental":false
 },
 {
-"groupId": 2585,
-"name": "SWSH01: Sword & Shield Base Set",
-"publishedOn": "2020-02-07",
-"supplemental": false
+"groupId":2585,
+"name":"SWSH01: Sword & Shield Base Set",
+"publishedOn":"2020-02-07",
+"supplemental":false
 },
 {
-"groupId": 2545,
-"name": "SWSH: Sword & Shield Promo Cards",
-"publishedOn": "2019-11-15",
-"supplemental": false
+"groupId":2545,
+"name":"SWSH: Sword & Shield Promo Cards",
+"publishedOn":"2019-11-15",
+"supplemental":false
 },
 {
-"groupId": 2534,
-"name": "SM - Cosmic Eclipse",
-"publishedOn": "2019-11-01",
-"supplemental": false
+"groupId":2534,
+"name":"SM - Cosmic Eclipse",
+"publishedOn":"2019-11-01",
+"supplemental":false
 },
 {
-"groupId": 2555,
-"name": "McDonald's Promos 2019",
-"publishedOn": "2019-10-01",
-"supplemental": false
+"groupId":2555,
+"name":"McDonald's Promos 2019",
+"publishedOn":"2019-10-01",
+"supplemental":false
 },
 {
-"groupId": 2480,
-"name": "Hidden Fates",
-"publishedOn": "2019-08-23",
-"supplemental": false
+"groupId":2480,
+"name":"Hidden Fates",
+"publishedOn":"2019-08-23",
+"supplemental":false
 },
 {
-"groupId": 2594,
-"name": "Hidden Fates: Shiny Vault",
-"publishedOn": "2019-08-23",
-"supplemental": false
+"groupId":2594,
+"name":"Hidden Fates: Shiny Vault",
+"publishedOn":"2019-08-23",
+"supplemental":false
 },
 {
-"groupId": 2464,
-"name": "SM - Unified Minds",
-"publishedOn": "2019-08-02",
-"supplemental": false
+"groupId":2464,
+"name":"SM - Unified Minds",
+"publishedOn":"2019-08-02",
+"supplemental":false
 },
 {
-"groupId": 2420,
-"name": "SM - Unbroken Bonds",
-"publishedOn": "2019-05-03",
-"supplemental": false
+"groupId":2420,
+"name":"SM - Unbroken Bonds",
+"publishedOn":"2019-05-03",
+"supplemental":false
 },
 {
-"groupId": 2409,
-"name": "Detective Pikachu",
-"publishedOn": "2019-04-05",
-"supplemental": false
+"groupId":2409,
+"name":"Detective Pikachu",
+"publishedOn":"2019-04-05",
+"supplemental":false
 },
 {
-"groupId": 2377,
-"name": "SM - Team Up",
-"publishedOn": "2019-02-01",
-"supplemental": false
+"groupId":2377,
+"name":"SM - Team Up",
+"publishedOn":"2019-02-01",
+"supplemental":false
 },
 {
-"groupId": 2328,
-"name": "SM - Lost Thunder",
-"publishedOn": "2018-11-02",
-"supplemental": false
+"groupId":2328,
+"name":"SM - Lost Thunder",
+"publishedOn":"2018-11-02",
+"supplemental":false
 },
 {
-"groupId": 2364,
-"name": "McDonald's Promos 2018",
-"publishedOn": "2018-11-02",
-"supplemental": true
+"groupId":2364,
+"name":"McDonald's Promos 2018",
+"publishedOn":"2018-11-02",
+"supplemental":true
 },
 {
-"groupId": 2295,
-"name": "Dragon Majesty",
-"publishedOn": "2018-09-07",
-"supplemental": false
+"groupId":2295,
+"name":"Dragon Majesty",
+"publishedOn":"2018-09-07",
+"supplemental":false
 },
 {
-"groupId": 2278,
-"name": "SM - Celestial Storm",
-"publishedOn": "2018-08-03",
-"supplemental": false
+"groupId":2278,
+"name":"SM - Celestial Storm",
+"publishedOn":"2018-08-03",
+"supplemental":false
 },
 {
-"groupId": 2282,
-"name": "World Championship Decks",
-"publishedOn": "2018-07-01",
-"supplemental": false
+"groupId":2282,
+"name":"World Championship Decks",
+"publishedOn":"2018-07-01",
+"supplemental":false
 },
 {
-"groupId": 2209,
-"name": "SM - Forbidden Light",
-"publishedOn": "2018-05-04",
-"supplemental": false
+"groupId":2209,
+"name":"SM - Forbidden Light",
+"publishedOn":"2018-05-04",
+"supplemental":false
 },
 {
-"groupId": 2208,
-"name": "SM Trainer Kit: Alolan Sandslash & Alolan Ninetales",
-"publishedOn": "2018-04-06",
-"supplemental": true
+"groupId":2208,
+"name":"SM Trainer Kit: Alolan Sandslash & Alolan Ninetales",
+"publishedOn":"2018-04-06",
+"supplemental":true
 },
 {
-"groupId": 2178,
-"name": "SM - Ultra Prism",
-"publishedOn": "2018-02-02",
-"supplemental": false
+"groupId":2178,
+"name":"SM - Ultra Prism",
+"publishedOn":"2018-02-02",
+"supplemental":false
 },
 {
-"groupId": 2148,
-"name": "McDonald's Promos 2017",
-"publishedOn": "2017-11-07",
-"supplemental": true
+"groupId":2148,
+"name":"McDonald's Promos 2017",
+"publishedOn":"2017-11-07",
+"supplemental":true
 },
 {
-"groupId": 2071,
-"name": "SM - Crimson Invasion",
-"publishedOn": "2017-11-03",
-"supplemental": false
+"groupId":2071,
+"name":"SM - Crimson Invasion",
+"publishedOn":"2017-11-03",
+"supplemental":false
 },
 {
-"groupId": 2054,
-"name": "Shining Legends",
-"publishedOn": "2017-10-06",
-"supplemental": false
+"groupId":2054,
+"name":"Shining Legends",
+"publishedOn":"2017-10-06",
+"supplemental":false
 },
 {
-"groupId": 1957,
-"name": "SM - Burning Shadows",
-"publishedOn": "2017-08-04",
-"supplemental": false
+"groupId":1957,
+"name":"SM - Burning Shadows",
+"publishedOn":"2017-08-04",
+"supplemental":false
 },
 {
-"groupId": 1919,
-"name": "SM - Guardians Rising",
-"publishedOn": "2017-05-05",
-"supplemental": false
+"groupId":1919,
+"name":"SM - Guardians Rising",
+"publishedOn":"2017-05-05",
+"supplemental":false
 },
 {
-"groupId": 23095,
-"name": "Ash vs Team Rocket Deck Kit (JP Exclusive)",
-"publishedOn": "2017-04-21",
-"supplemental": false
+"groupId":23095,
+"name":"Ash vs Team Rocket Deck Kit (JP Exclusive)",
+"publishedOn":"2017-04-21",
+"supplemental":false
 },
 {
-"groupId": 2069,
-"name": "SM Trainer Kit: Lycanroc & Alolan Raichu",
-"publishedOn": "2017-04-21",
-"supplemental": false
+"groupId":2069,
+"name":"SM Trainer Kit: Lycanroc & Alolan Raichu",
+"publishedOn":"2017-04-21",
+"supplemental":false
 },
 {
-"groupId": 1863,
-"name": "SM Base Set",
-"publishedOn": "2017-02-03",
-"supplemental": false
+"groupId":1863,
+"name":"SM Base Set",
+"publishedOn":"2017-02-03",
+"supplemental":false
 },
 {
-"groupId": 1861,
-"name": "SM Promos",
-"publishedOn": "2016-12-14",
-"supplemental": false
+"groupId":1861,
+"name":"SM Promos",
+"publishedOn":"2016-12-14",
+"supplemental":false
 },
 {
-"groupId": 1842,
-"name": "XY - Evolutions",
-"publishedOn": "2016-11-02",
-"supplemental": false
+"groupId":1842,
+"name":"XY - Evolutions",
+"publishedOn":"2016-11-02",
+"supplemental":false
 },
 {
-"groupId": 1840,
-"name": "Deck Exclusives",
-"publishedOn": "2016-09-01",
-"supplemental": false
+"groupId":1840,
+"name":"Deck Exclusives",
+"publishedOn":"2016-09-01",
+"supplemental":false
 },
 {
-"groupId": 3087,
-"name": "McDonald's Promos 2016",
-"publishedOn": "2016-08-05",
-"supplemental": true
+"groupId":3087,
+"name":"McDonald's Promos 2016",
+"publishedOn":"2016-08-05",
+"supplemental":true
 },
 {
-"groupId": 1815,
-"name": "XY - Steam Siege",
-"publishedOn": "2016-08-03",
-"supplemental": false
+"groupId":1815,
+"name":"XY - Steam Siege",
+"publishedOn":"2016-08-03",
+"supplemental":false
 },
 {
-"groupId": 1539,
-"name": "League & Championship Cards",
-"publishedOn": "2016-06-01",
-"supplemental": false
+"groupId":1539,
+"name":"League & Championship Cards",
+"publishedOn":"2016-06-01",
+"supplemental":false
 },
 {
-"groupId": 1780,
-"name": "XY - Fates Collide",
-"publishedOn": "2016-05-02",
-"supplemental": false
+"groupId":1780,
+"name":"XY - Fates Collide",
+"publishedOn":"2016-05-02",
+"supplemental":false
 },
 {
-"groupId": 1796,
-"name": "XY Trainer Kit: Pikachu Libre & Suicune",
-"publishedOn": "2016-04-27",
-"supplemental": false
+"groupId":1796,
+"name":"XY Trainer Kit: Pikachu Libre & Suicune",
+"publishedOn":"2016-04-27",
+"supplemental":false
 },
 {
-"groupId": 1728,
-"name": "Generations",
-"publishedOn": "2016-02-22",
-"supplemental": false
+"groupId":1728,
+"name":"Generations",
+"publishedOn":"2016-02-22",
+"supplemental":false
 },
 {
-"groupId": 1729,
-"name": "Generations: Radiant Collection",
-"publishedOn": "2016-02-22",
-"supplemental": false
+"groupId":1729,
+"name":"Generations: Radiant Collection",
+"publishedOn":"2016-02-22",
+"supplemental":false
 },
 {
-"groupId": 1701,
-"name": "XY - BREAKpoint",
-"publishedOn": "2016-02-03",
-"supplemental": false
+"groupId":1701,
+"name":"XY - BREAKpoint",
+"publishedOn":"2016-02-03",
+"supplemental":false
 },
 {
-"groupId": 1694,
-"name": "McDonald's Promos 2015",
-"publishedOn": "2015-11-23",
-"supplemental": false
+"groupId":1694,
+"name":"McDonald's Promos 2015",
+"publishedOn":"2015-11-23",
+"supplemental":false
 },
 {
-"groupId": 1661,
-"name": "XY - BREAKthrough",
-"publishedOn": "2015-11-04",
-"supplemental": false
+"groupId":1661,
+"name":"XY - BREAKthrough",
+"publishedOn":"2015-11-04",
+"supplemental":false
 },
 {
-"groupId": 1576,
-"name": "XY - Ancient Origins",
-"publishedOn": "2015-08-12",
-"supplemental": false
+"groupId":1576,
+"name":"XY - Ancient Origins",
+"publishedOn":"2015-08-12",
+"supplemental":false
 },
 {
-"groupId": 1534,
-"name": "XY - Roaring Skies",
-"publishedOn": "2015-05-06",
-"supplemental": false
+"groupId":1534,
+"name":"XY - Roaring Skies",
+"publishedOn":"2015-05-06",
+"supplemental":false
 },
 {
-"groupId": 1536,
-"name": "XY Trainer Kit: Latias & Latios",
-"publishedOn": "2015-04-29",
-"supplemental": false
+"groupId":1536,
+"name":"XY Trainer Kit: Latias & Latios",
+"publishedOn":"2015-04-29",
+"supplemental":false
 },
 {
-"groupId": 1528,
-"name": "Jumbo Cards",
-"publishedOn": "2015-04-01",
-"supplemental": false
+"groupId":1528,
+"name":"Jumbo Cards",
+"publishedOn":"2015-04-01",
+"supplemental":false
 },
 {
-"groupId": 1525,
-"name": "Double Crisis",
-"publishedOn": "2015-03-25",
-"supplemental": false
+"groupId":1525,
+"name":"Double Crisis",
+"publishedOn":"2015-03-25",
+"supplemental":false
 },
 {
-"groupId": 1509,
-"name": "XY - Primal Clash",
-"publishedOn": "2015-02-04",
-"supplemental": false
+"groupId":1509,
+"name":"XY - Primal Clash",
+"publishedOn":"2015-02-04",
+"supplemental":false
 },
 {
-"groupId": 1533,
-"name": "XY Trainer Kit: Bisharp & Wigglytuff",
-"publishedOn": "2014-11-14",
-"supplemental": false
+"groupId":1533,
+"name":"XY Trainer Kit: Bisharp & Wigglytuff",
+"publishedOn":"2014-11-14",
+"supplemental":false
 },
 {
-"groupId": 1494,
-"name": "XY - Phantom Forces",
-"publishedOn": "2014-11-05",
-"supplemental": false
+"groupId":1494,
+"name":"XY - Phantom Forces",
+"publishedOn":"2014-11-05",
+"supplemental":false
 },
 {
-"groupId": 1481,
-"name": "XY - Furious Fists",
-"publishedOn": "2014-08-13",
-"supplemental": false
+"groupId":1481,
+"name":"XY - Furious Fists",
+"publishedOn":"2014-08-13",
+"supplemental":false
 },
 {
-"groupId": 1692,
-"name": "McDonald's Promos 2014",
-"publishedOn": "2014-05-23",
-"supplemental": false
+"groupId":1692,
+"name":"McDonald's Promos 2014",
+"publishedOn":"2014-05-23",
+"supplemental":false
 },
 {
-"groupId": 1464,
-"name": "XY - Flashfire",
-"publishedOn": "2014-05-07",
-"supplemental": false
+"groupId":1464,
+"name":"XY - Flashfire",
+"publishedOn":"2014-05-07",
+"supplemental":false
 },
 {
-"groupId": 1532,
-"name": "XY Trainer Kit: Sylveon & Noivern",
-"publishedOn": "2014-03-12",
-"supplemental": false
+"groupId":1532,
+"name":"XY Trainer Kit: Sylveon & Noivern",
+"publishedOn":"2014-03-12",
+"supplemental":false
 },
 {
-"groupId": 1387,
-"name": "XY Base Set",
-"publishedOn": "2014-02-05",
-"supplemental": false
+"groupId":1387,
+"name":"XY Base Set",
+"publishedOn":"2014-02-05",
+"supplemental":false
 },
 {
-"groupId": 1451,
-"name": "XY Promos",
-"publishedOn": "2013-12-16",
-"supplemental": false
+"groupId":1451,
+"name":"XY Promos",
+"publishedOn":"2013-12-16",
+"supplemental":false
 },
 {
-"groupId": 1522,
-"name": "Kalos Starter Set",
-"publishedOn": "2013-11-08",
-"supplemental": false
+"groupId":1522,
+"name":"Kalos Starter Set",
+"publishedOn":"2013-11-08",
+"supplemental":false
 },
 {
-"groupId": 1409,
-"name": "Legendary Treasures",
-"publishedOn": "2013-11-06",
-"supplemental": false
+"groupId":1409,
+"name":"Legendary Treasures",
+"publishedOn":"2013-11-06",
+"supplemental":false
 },
 {
-"groupId": 1465,
-"name": "Legendary Treasures: Radiant Collection",
-"publishedOn": "2013-11-06",
-"supplemental": false
+"groupId":1465,
+"name":"Legendary Treasures: Radiant Collection",
+"publishedOn":"2013-11-06",
+"supplemental":false
 },
 {
-"groupId": 1370,
-"name": "Plasma Blast",
-"publishedOn": "2013-08-14",
-"supplemental": false
+"groupId":1370,
+"name":"Plasma Blast",
+"publishedOn":"2013-08-14",
+"supplemental":false
 },
 {
-"groupId": 1382,
-"name": "Plasma Freeze",
-"publishedOn": "2013-05-08",
-"supplemental": false
+"groupId":1382,
+"name":"Plasma Freeze",
+"publishedOn":"2013-05-08",
+"supplemental":false
 },
 {
-"groupId": 1413,
-"name": "Plasma Storm",
-"publishedOn": "2013-02-06",
-"supplemental": false
+"groupId":1413,
+"name":"Plasma Storm",
+"publishedOn":"2013-02-06",
+"supplemental":false
 },
 {
-"groupId": 1408,
-"name": "Boundaries Crossed",
-"publishedOn": "2012-11-07",
-"supplemental": false
+"groupId":1408,
+"name":"Boundaries Crossed",
+"publishedOn":"2012-11-07",
+"supplemental":false
 },
 {
-"groupId": 1426,
-"name": "Dragon Vault",
-"publishedOn": "2012-10-05",
-"supplemental": false
+"groupId":1426,
+"name":"Dragon Vault",
+"publishedOn":"2012-10-05",
+"supplemental":false
 },
 {
-"groupId": 1394,
-"name": "Dragons Exalted",
-"publishedOn": "2012-08-15",
-"supplemental": false
+"groupId":1394,
+"name":"Dragons Exalted",
+"publishedOn":"2012-08-15",
+"supplemental":false
 },
 {
-"groupId": 1427,
-"name": "McDonald's Promos 2012",
-"publishedOn": "2012-06-15",
-"supplemental": false
+"groupId":1427,
+"name":"McDonald's Promos 2012",
+"publishedOn":"2012-06-15",
+"supplemental":false
 },
 {
-"groupId": 1386,
-"name": "Dark Explorers",
-"publishedOn": "2012-05-09",
-"supplemental": false
+"groupId":1386,
+"name":"Dark Explorers",
+"publishedOn":"2012-05-09",
+"supplemental":false
 },
 {
-"groupId": 1412,
-"name": "Next Destinies",
-"publishedOn": "2012-02-08",
-"supplemental": false
+"groupId":1412,
+"name":"Next Destinies",
+"publishedOn":"2012-02-08",
+"supplemental":false
 },
 {
-"groupId": 1385,
-"name": "Noble Victories",
-"publishedOn": "2011-11-16",
-"supplemental": false
+"groupId":1385,
+"name":"Noble Victories",
+"publishedOn":"2011-11-16",
+"supplemental":false
 },
 {
-"groupId": 1538,
-"name": "BW Trainer Kit: Excadrill & Zoroark",
-"publishedOn": "2011-09-05",
-"supplemental": false
+"groupId":1538,
+"name":"BW Trainer Kit: Excadrill & Zoroark",
+"publishedOn":"2011-09-05",
+"supplemental":false
 },
 {
-"groupId": 1424,
-"name": "Emerging Powers",
-"publishedOn": "2011-08-31",
-"supplemental": false
+"groupId":1424,
+"name":"Emerging Powers",
+"publishedOn":"2011-08-31",
+"supplemental":false
 },
 {
-"groupId": 1401,
-"name": "McDonald's Promos 2011",
-"publishedOn": "2011-06-17",
-"supplemental": false
+"groupId":1401,
+"name":"McDonald's Promos 2011",
+"publishedOn":"2011-06-17",
+"supplemental":false
 },
 {
-"groupId": 1400,
-"name": "Black and White",
-"publishedOn": "2011-04-25",
-"supplemental": false
+"groupId":1400,
+"name":"Black and White",
+"publishedOn":"2011-04-25",
+"supplemental":false
 },
 {
-"groupId": 1407,
-"name": "Black and White Promos",
-"publishedOn": "2011-04-25",
-"supplemental": false
+"groupId":1407,
+"name":"Black and White Promos",
+"publishedOn":"2011-04-25",
+"supplemental":false
 },
 {
-"groupId": 1415,
-"name": "Call of Legends",
-"publishedOn": "2011-02-09",
-"supplemental": false
+"groupId":1415,
+"name":"Call of Legends",
+"publishedOn":"2011-02-09",
+"supplemental":false
 },
 {
-"groupId": 1381,
-"name": "Triumphant",
-"publishedOn": "2010-11-03",
-"supplemental": false
+"groupId":1381,
+"name":"Triumphant",
+"publishedOn":"2010-11-03",
+"supplemental":false
 },
 {
-"groupId": 1403,
-"name": "Undaunted",
-"publishedOn": "2010-08-18",
-"supplemental": false
+"groupId":1403,
+"name":"Undaunted",
+"publishedOn":"2010-08-18",
+"supplemental":false
 },
 {
-"groupId": 1540,
-"name": "HGSS Trainer Kit: Gyarados & Raichu",
-"publishedOn": "2010-05-12",
-"supplemental": false
+"groupId":1540,
+"name":"HGSS Trainer Kit: Gyarados & Raichu",
+"publishedOn":"2010-05-12",
+"supplemental":false
 },
 {
-"groupId": 1399,
-"name": "Unleashed",
-"publishedOn": "2010-05-12",
-"supplemental": false
+"groupId":1399,
+"name":"Unleashed",
+"publishedOn":"2010-05-12",
+"supplemental":false
 },
 {
-"groupId": 1402,
-"name": "HeartGold SoulSilver",
-"publishedOn": "2010-02-10",
-"supplemental": false
+"groupId":1402,
+"name":"HeartGold SoulSilver",
+"publishedOn":"2010-02-10",
+"supplemental":false
 },
 {
-"groupId": 1453,
-"name": "HGSS Promos",
-"publishedOn": "2010-02-01",
-"supplemental": false
+"groupId":1453,
+"name":"HGSS Promos",
+"publishedOn":"2010-02-01",
+"supplemental":false
 },
 {
-"groupId": 1433,
-"name": "Rumble",
-"publishedOn": "2009-11-16",
-"supplemental": false
+"groupId":1433,
+"name":"Rumble",
+"publishedOn":"2009-11-16",
+"supplemental":false
 },
 {
-"groupId": 1391,
-"name": "Arceus",
-"publishedOn": "2009-11-04",
-"supplemental": false
+"groupId":1391,
+"name":"Arceus",
+"publishedOn":"2009-11-04",
+"supplemental":false
 },
 {
-"groupId": 1384,
-"name": "Supreme Victors",
-"publishedOn": "2009-08-19",
-"supplemental": false
+"groupId":1384,
+"name":"Supreme Victors",
+"publishedOn":"2009-08-19",
+"supplemental":false
 },
 {
-"groupId": 1367,
-"name": "Rising Rivals",
-"publishedOn": "2009-05-16",
-"supplemental": false
+"groupId":1367,
+"name":"Rising Rivals",
+"publishedOn":"2009-05-16",
+"supplemental":false
 },
 {
-"groupId": 1406,
-"name": "Platinum",
-"publishedOn": "2009-02-11",
-"supplemental": false
+"groupId":1406,
+"name":"Platinum",
+"publishedOn":"2009-02-11",
+"supplemental":false
 },
 {
-"groupId": 1369,
-"name": "Stormfront",
-"publishedOn": "2008-11-05",
-"supplemental": false
+"groupId":1369,
+"name":"Stormfront",
+"publishedOn":"2008-11-05",
+"supplemental":false
 },
 {
-"groupId": 2155,
-"name": "Countdown Calendar Promos",
-"publishedOn": "2008-10-01",
-"supplemental": true
+"groupId":2155,
+"name":"Countdown Calendar Promos",
+"publishedOn":"2008-10-01",
+"supplemental":true
 },
 {
-"groupId": 1417,
-"name": "Legends Awakened",
-"publishedOn": "2008-08-20",
-"supplemental": false
+"groupId":1417,
+"name":"Legends Awakened",
+"publishedOn":"2008-08-20",
+"supplemental":false
 },
 {
-"groupId": 1390,
-"name": "Majestic Dawn",
-"publishedOn": "2008-05-21",
-"supplemental": false
+"groupId":1390,
+"name":"Majestic Dawn",
+"publishedOn":"2008-05-21",
+"supplemental":false
 },
 {
-"groupId": 1405,
-"name": "Great Encounters",
-"publishedOn": "2008-02-13",
-"supplemental": false
+"groupId":1405,
+"name":"Great Encounters",
+"publishedOn":"2008-02-13",
+"supplemental":false
 },
 {
-"groupId": 1380,
-"name": "Secret Wonders",
-"publishedOn": "2007-11-07",
-"supplemental": false
+"groupId":1380,
+"name":"Secret Wonders",
+"publishedOn":"2007-11-07",
+"supplemental":false
 },
 {
-"groupId": 609,
-"name": "DP Training Kit 1 Blue",
-"publishedOn": "2007-09-24",
-"supplemental": false
+"groupId":609,
+"name":"DP Training Kit 1 Blue",
+"publishedOn":"2007-09-24",
+"supplemental":false
 },
 {
-"groupId": 610,
-"name": "DP Training Kit 1 Gold",
-"publishedOn": "2007-09-24",
-"supplemental": false
+"groupId":610,
+"name":"DP Training Kit 1 Gold",
+"publishedOn":"2007-09-24",
+"supplemental":false
 },
 {
-"groupId": 1541,
-"name": "DP Trainer Kit: Manaphy & Lucario",
-"publishedOn": "2007-09-03",
-"supplemental": false
+"groupId":1541,
+"name":"DP Trainer Kit: Manaphy & Lucario",
+"publishedOn":"2007-09-03",
+"supplemental":false
 },
 {
-"groupId": 1368,
-"name": "Mysterious Treasures",
-"publishedOn": "2007-08-22",
-"supplemental": false
+"groupId":1368,
+"name":"Mysterious Treasures",
+"publishedOn":"2007-08-22",
+"supplemental":false
 },
 {
-"groupId": 1430,
-"name": "Diamond and Pearl",
-"publishedOn": "2007-05-23",
-"supplemental": false
+"groupId":1430,
+"name":"Diamond and Pearl",
+"publishedOn":"2007-05-23",
+"supplemental":false
 },
 {
-"groupId": 1421,
-"name": "Diamond and Pearl Promos",
-"publishedOn": "2007-05-01",
-"supplemental": false
+"groupId":1421,
+"name":"Diamond and Pearl Promos",
+"publishedOn":"2007-05-01",
+"supplemental":false
 },
 {
-"groupId": 1383,
-"name": "EX Power Keepers",
-"publishedOn": "2007-02-01",
-"supplemental": false
+"groupId":1383,
+"name":"EX Power Keepers",
+"publishedOn":"2007-02-01",
+"supplemental":false
 },
 {
-"groupId": 1411,
-"name": "EX Dragon Frontiers",
-"publishedOn": "2006-11-08",
-"supplemental": false
+"groupId":1411,
+"name":"EX Dragon Frontiers",
+"publishedOn":"2006-11-08",
+"supplemental":false
 },
 {
-"groupId": 1395,
-"name": "EX Crystal Guardians",
-"publishedOn": "2006-08-30",
-"supplemental": false
+"groupId":1395,
+"name":"EX Crystal Guardians",
+"publishedOn":"2006-08-30",
+"supplemental":false
 },
 {
-"groupId": 1379,
-"name": "EX Holon Phantoms",
-"publishedOn": "2006-05-03",
-"supplemental": false
+"groupId":1379,
+"name":"EX Holon Phantoms",
+"publishedOn":"2006-05-03",
+"supplemental":false
 },
 {
-"groupId": 1378,
-"name": "EX Legend Maker",
-"publishedOn": "2006-02-13",
-"supplemental": false
+"groupId":1378,
+"name":"EX Legend Maker",
+"publishedOn":"2006-02-13",
+"supplemental":false
 },
 {
-"groupId": 1429,
-"name": "EX Delta Species",
-"publishedOn": "2005-10-31",
-"supplemental": false
+"groupId":1429,
+"name":"EX Delta Species",
+"publishedOn":"2005-10-31",
+"supplemental":false
 },
 {
-"groupId": 1398,
-"name": "EX Unseen Forces",
-"publishedOn": "2005-08-22",
-"supplemental": false
+"groupId":1398,
+"name":"EX Unseen Forces",
+"publishedOn":"2005-08-22",
+"supplemental":false
 },
 {
-"groupId": 1410,
-"name": "EX Emerald",
-"publishedOn": "2005-05-09",
-"supplemental": false
+"groupId":1410,
+"name":"EX Emerald",
+"publishedOn":"2005-05-09",
+"supplemental":false
 },
 {
-"groupId": 1404,
-"name": "EX Deoxys",
-"publishedOn": "2005-02-14",
-"supplemental": false
+"groupId":1404,
+"name":"EX Deoxys",
+"publishedOn":"2005-02-14",
+"supplemental":false
 },
 {
-"groupId": 1428,
-"name": "EX Team Rocket Returns",
-"publishedOn": "2004-11-01",
-"supplemental": false
+"groupId":1428,
+"name":"EX Team Rocket Returns",
+"publishedOn":"2004-11-01",
+"supplemental":false
 },
 {
-"groupId": 1853,
-"name": "EX Battle Stadium",
-"publishedOn": "2004-10-18",
-"supplemental": false
+"groupId":1853,
+"name":"EX Battle Stadium",
+"publishedOn":"2004-10-18",
+"supplemental":false
 },
 {
-"groupId": 1419,
-"name": "EX FireRed & LeafGreen",
-"publishedOn": "2004-08-30",
-"supplemental": false
+"groupId":1419,
+"name":"EX FireRed & LeafGreen",
+"publishedOn":"2004-08-30",
+"supplemental":false
 },
 {
-"groupId": 2214,
-"name": "Kids WB Promos",
-"publishedOn": "2004-07-02",
-"supplemental": false
+"groupId":2214,
+"name":"Kids WB Promos",
+"publishedOn":"2004-07-02",
+"supplemental":false
 },
 {
-"groupId": 1416,
-"name": "EX Hidden Legends",
-"publishedOn": "2004-06-14",
-"supplemental": false
+"groupId":1416,
+"name":"EX Hidden Legends",
+"publishedOn":"2004-06-14",
+"supplemental":false
 },
 {
-"groupId": 1377,
-"name": "EX Team Magma vs Team Aqua",
-"publishedOn": "2004-03-15",
-"supplemental": false
+"groupId":1377,
+"name":"EX Team Magma vs Team Aqua",
+"publishedOn":"2004-03-15",
+"supplemental":false
 },
 {
-"groupId": 1376,
-"name": "EX Dragon",
-"publishedOn": "2003-11-24",
-"supplemental": false
+"groupId":1376,
+"name":"EX Dragon",
+"publishedOn":"2003-11-24",
+"supplemental":false
 },
 {
-"groupId": 1392,
-"name": "EX Sandstorm",
-"publishedOn": "2003-09-18",
-"supplemental": false
+"groupId":1392,
+"name":"EX Sandstorm",
+"publishedOn":"2003-09-18",
+"supplemental":false
 },
 {
-"groupId": 1393,
-"name": "EX Ruby and Sapphire",
-"publishedOn": "2003-06-18",
-"supplemental": false
+"groupId":1393,
+"name":"EX Ruby and Sapphire",
+"publishedOn":"2003-06-18",
+"supplemental":false
 },
 {
-"groupId": 1372,
-"name": "Skyridge",
-"publishedOn": "2003-05-12",
-"supplemental": false
+"groupId":1372,
+"name":"Skyridge",
+"publishedOn":"2003-05-12",
+"supplemental":false
 },
 {
-"groupId": 1397,
-"name": "Aquapolis",
-"publishedOn": "2003-01-15",
-"supplemental": false
+"groupId":1397,
+"name":"Aquapolis",
+"publishedOn":"2003-01-15",
+"supplemental":false
 },
 {
-"groupId": 1455,
-"name": "Best of Promos",
-"publishedOn": "2002-12-01",
-"supplemental": false
+"groupId":1455,
+"name":"Best of Promos",
+"publishedOn":"2002-12-01",
+"supplemental":false
 },
 {
-"groupId": 1375,
-"name": "Expedition",
-"publishedOn": "2002-09-15",
-"supplemental": false
+"groupId":1375,
+"name":"Expedition",
+"publishedOn":"2002-09-15",
+"supplemental":false
 },
 {
-"groupId": 24493,
-"name": "e-Reader Sample Cards",
-"publishedOn": "2002-08-02",
-"supplemental": false
+"groupId":24493,
+"name":"e-Reader Sample Cards",
+"publishedOn":"2002-08-02",
+"supplemental":false
 },
 {
-"groupId": 1374,
-"name": "Legendary Collection",
-"publishedOn": "2002-05-24",
-"supplemental": false
+"groupId":1374,
+"name":"Legendary Collection",
+"publishedOn":"2002-05-24",
+"supplemental":false
 },
 {
-"groupId": 1444,
-"name": "Neo Destiny",
-"publishedOn": "2002-02-28",
-"supplemental": false
+"groupId":1444,
+"name":"Neo Destiny",
+"publishedOn":"2002-02-28",
+"supplemental":false
 },
 {
-"groupId": 1389,
-"name": "Neo Revelation",
-"publishedOn": "2001-09-21",
-"supplemental": false
+"groupId":1389,
+"name":"Neo Revelation",
+"publishedOn":"2001-09-21",
+"supplemental":false
 },
 {
-"groupId": 648,
-"name": "Southern Islands",
-"publishedOn": "2001-07-31",
-"supplemental": false
+"groupId":648,
+"name":"Southern Islands",
+"publishedOn":"2001-07-31",
+"supplemental":false
 },
 {
-"groupId": 1434,
-"name": "Neo Discovery",
-"publishedOn": "2001-06-01",
-"supplemental": false
+"groupId":1434,
+"name":"Neo Discovery",
+"publishedOn":"2001-06-01",
+"supplemental":false
 },
 {
-"groupId": 1396,
-"name": "Neo Genesis",
-"publishedOn": "2000-12-16",
-"supplemental": false
+"groupId":1396,
+"name":"Neo Genesis",
+"publishedOn":"2000-12-16",
+"supplemental":false
 },
 {
-"groupId": 1440,
-"name": "Gym Challenge",
-"publishedOn": "2000-10-16",
-"supplemental": false
+"groupId":1440,
+"name":"Gym Challenge",
+"publishedOn":"2000-10-16",
+"supplemental":false
 },
 {
-"groupId": 1441,
-"name": "Gym Heroes",
-"publishedOn": "2000-10-14",
-"supplemental": false
+"groupId":1441,
+"name":"Gym Heroes",
+"publishedOn":"2000-10-14",
+"supplemental":false
 },
 {
-"groupId": 1373,
-"name": "Team Rocket",
-"publishedOn": "2000-04-24",
-"supplemental": false
+"groupId":1373,
+"name":"Team Rocket",
+"publishedOn":"2000-04-24",
+"supplemental":false
 },
 {
-"groupId": 605,
-"name": "Base Set 2",
-"publishedOn": "2000-02-24",
-"supplemental": false
+"groupId":605,
+"name":"Base Set 2",
+"publishedOn":"2000-02-24",
+"supplemental":false
 },
 {
-"groupId": 630,
-"name": "Fossil",
-"publishedOn": "1999-10-10",
-"supplemental": false
+"groupId":630,
+"name":"Fossil",
+"publishedOn":"1999-10-10",
+"supplemental":false
 },
 {
-"groupId": 1418,
-"name": "WoTC Promo",
-"publishedOn": "1999-07-01",
-"supplemental": false
+"groupId":1418,
+"name":"WoTC Promo",
+"publishedOn":"1999-07-01",
+"supplemental":false
 },
 {
-"groupId": 635,
-"name": "Jungle",
-"publishedOn": "1999-06-16",
-"supplemental": false
+"groupId":635,
+"name":"Jungle",
+"publishedOn":"1999-06-16",
+"supplemental":false
 },
 {
-"groupId": 604,
-"name": "Base Set",
-"publishedOn": "1999-01-09",
-"supplemental": false
+"groupId":604,
+"name":"Base Set",
+"publishedOn":"1999-01-09",
+"supplemental":false
 },
 {
-"groupId": 1663,
-"name": "Base Set (Shadowless)",
-"publishedOn": "1999-01-09",
-"supplemental": false
+"groupId":1663,
+"name":"Base Set (Shadowless)",
+"publishedOn":"1999-01-09",
+"supplemental":false
 }
 ]
