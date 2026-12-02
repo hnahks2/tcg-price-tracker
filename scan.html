@@ -193,10 +193,17 @@ function matchText(text){
     (byNum.get(a + '/' + b) || []).forEach(r => add(r, 100 + 40 * nameScore(r, words)));
     (byNumer.get(a) || []).forEach(r => { const ns = nameScore(r, words); if (ns > 0) add(r, 30 + 50 * ns); });
   }
+  // Mã set in trên thẻ (30C, SVP, PAL...) + số thẻ đứng riêng (promo: "SVP 049")
+  const codes = new Set(up.match(/\b[A-Z0-9]{3,5}\b/g) || []);
+  const lone = [...new Set((up.match(/\b\d{3}\b/g) || []).map(normNum))];
+  for (const s of index.sets) {
+    if (!s.abbr || s.abbr.length < 3 || !codes.has(s.abbr.toUpperCase())) continue;
+    for (const n of lone) (byNumer.get(n) || []).filter(r => r.gid === s.groupId).forEach(r => add(r, 90 + 40 * nameScore(r, words)));
+  }
   if (score.size < 3 && words.size) {
     for (const r of rows) {
       const ns = nameScore(r, words);
-      if (ns >= .99 || (ns >= .5 && r.tok.length >= 2)) add(r, 15 * ns);
+      if (ns >= .99) add(r, 15 * ns);   // chỉ gợi ý khi khớp trọn tên, tránh gợi ý linh tinh
     }
   }
   const pub = r => setById[r.gid]?.publishedOn || '';
@@ -214,7 +221,8 @@ function search(q){
   const res = rows.filter(r => {
     if (a && r.a !== a) return false;
     if (b && r.b !== b) return false;
-    const hay = (r.name + ' ' + (setById[r.gid]?.name || '') + ' ' + r.rarity).toLowerCase();
+    const s = setById[r.gid] || {};
+    const hay = (r.name + ' ' + (s.name || '') + ' ' + (s.abbr || '') + ' ' + r.rarity).toLowerCase();
     return setWords.every(w => hay.includes(w));
   });
   return res.sort((x, y) => pub(y).localeCompare(pub(x))).slice(0, 40);
@@ -250,11 +258,21 @@ function strip(im, y0, y1, targetW = 1400){
   g.putImageData(d, 0, 0);
   return c;
 }
+// Ảnh thật thường có nền xung quanh thẻ → đọc cả ảnh ở độ phân giải cao trước,
+// chưa ra số thẻ thì đọc lại kiểu "chữ rời rạc", cuối cùng mới thử dải trên/dưới (khi thẻ chiếm kín khung).
+const hasNum = t => /\d{1,3}\s*[\/|]\s*\d{2,3}/.test(t);
 async function ocr(im){
   const w = await getWorker();
-  let text = '';
-  for (const [a, b] of [[.83, 1], [0, .16]]) text += '\n' + (await w.recognize(strip(im, a, b))).data.text;
-  if (!/\d{1,3}\s*[\/|]\s*\d{2,3}/.test(text)) text += '\n' + (await w.recognize(strip(im, 0, 1, 1000))).data.text;
+  const W = Math.min(2000, Math.max(im.naturalWidth, im.naturalHeight)) * im.naturalWidth / Math.max(im.naturalWidth, im.naturalHeight);
+  const full = strip(im, 0, 1, Math.round(W));
+  await w.setParameters({tessedit_pageseg_mode: '3'});
+  let text = (await w.recognize(full)).data.text;
+  await w.setParameters({tessedit_pageseg_mode: '11'});
+  text += '\n' + (await w.recognize(full)).data.text;   // bắt thêm tên Pokémon ở đầu thẻ
+  if (!hasNum(text)) {
+    await w.setParameters({tessedit_pageseg_mode: '3'});
+    for (const [a, b] of [[.83, 1], [0, .16]]) text += '\n' + (await w.recognize(strip(im, a, b))).data.text;
+  }
   return text;
 }
 
@@ -306,7 +324,7 @@ async function renderQueue(){
       const list = it.manual ?? it.cands;
       body = (list.length
         ? `<div class="muted">${it.manual ? 'Kết quả tìm tay' : 'Bấm vào thẻ đúng'}:</div><div class="cands">${await candHtml(list, `data-pick="${it.id}" data-r`)}</div>`
-        : `<div class="warn">${it.err ? 'Không đọc được ảnh.' : 'Không nhận ra thẻ.'} Gõ tên hoặc số thẻ bên dưới.</div>`)
+        : `<div class="warn">${it.err ? 'Không đọc được ảnh.' : 'Không nhận ra thẻ (ảnh lóa/mờ).'} Gõ tên + số thẻ in ở góc dưới, vd: <b>zapdos 049</b>.</div>`)
         + `<div class="row" style="margin-top:6px"><input type="search" placeholder="Tìm tay: tên / số thẻ" data-find="${it.id}" value="${esc(it.q || '')}">
            <button class="btn small" data-skip="${it.id}">Bỏ ảnh</button></div>`;
     }
