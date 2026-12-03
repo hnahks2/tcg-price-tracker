@@ -3,7 +3,12 @@ name: Cập nhật giá hằng ngày
 on:
   schedule:
     - cron: "7 21 * * *"    # 04:07 sáng VN — ngay sau khi TCGCSV cập nhật (~20:00 UTC)
-    - cron: "7 1 * * *"     # 08:07 sáng VN — chạy lại dự phòng, ghi đè cùng ngày
+    - cron: "7 1 * * *"     # 08:07 sáng VN — chạy lại, ghi đè cùng ngày
+    # Dự phòng: GitHub đôi khi trễ/bỏ lịch. Các lần này tự bỏ qua nếu hôm nay đã có dữ liệu.
+    - cron: "41 23 * * *"   # 06:41 VN
+    - cron: "23 3 * * *"    # 10:23 VN
+    - cron: "53 5 * * *"    # 12:53 VN
+    - cron: "17 9 * * *"    # 16:17 VN
   workflow_dispatch:        # cho phép bấm chạy tay trong tab Actions
   push:
     paths:
@@ -21,12 +26,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Kiểm tra đã có dữ liệu hôm nay chưa
+        id: chk
+        run: |
+          d=$(TZ=Asia/Ho_Chi_Minh date +%F)
+          case "${{ github.event.schedule }}" in
+            "7 21 * * *"|"7 1 * * *"|"") echo "run=1" >> $GITHUB_OUTPUT ;;
+            *) if [ -d "data/prices/$d" ]; then echo "Đã có $d, bỏ qua"; echo "run=0" >> $GITHUB_OUTPUT; else echo "run=1" >> $GITHUB_OUTPUT; fi ;;
+          esac
       - uses: actions/setup-python@v5
+        if: steps.chk.outputs.run == '1'
         with:
           python-version: "3.12"
       - name: Tải giá
+        if: steps.chk.outputs.run == '1'
         run: python scripts/fetch_prices.py
       - name: Lưu dữ liệu
+        if: steps.chk.outputs.run == '1'
         run: |
           git config user.name "price-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
