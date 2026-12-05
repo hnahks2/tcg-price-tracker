@@ -8,115 +8,85 @@
 {
 "groupId":1543,
 "name":"EX Trainer Kit 1: Latias & Latios",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1542,
 "name":"EX Trainer Kit 2: Plusle & Minun",
-"publishedOn":"2026-12-03",
-"supplemental":false
-},
-{
-"groupId":1423,
-"name":"Nintendo Promos",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1422,
 "name":"POP Series 1",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1447,
 "name":"POP Series 2",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1442,
 "name":"POP Series 3",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1452,
 "name":"POP Series 4",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1439,
 "name":"POP Series 5",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1432,
 "name":"POP Series 6",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1414,
 "name":"POP Series 7",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1450,
 "name":"POP Series 8",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
 },
 {
 "groupId":1446,
 "name":"POP Series 9",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false
-},
-{
-"groupId":1938,
-"name":"Alternate Art Promos",
-"publishedOn":"2026-12-03",
-"supplemental":true
 },
 {
 "groupId":2289,
 "name":"Blister Exclusives",
-"publishedOn":"2026-12-03",
-"supplemental":true
-},
-{
-"groupId":2175,
-"name":"Burger King Promos",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":true
 },
 {
 "groupId":2776,
 "name":"First Partner Pack",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":true
 },
 {
 "groupId":2374,
 "name":"Miscellaneous Cards & Products",
-"publishedOn":"2026-12-03",
-"supplemental":true
-},
-{
-"groupId":2205,
-"name":"Pikachu World Collection Promos",
-"publishedOn":"2026-12-03",
-"supplemental":true
-},
-{
-"groupId":2332,
-"name":"Professor Program Promos",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":true
 },
 {
@@ -684,6 +654,12 @@
 "supplemental":false
 },
 {
+"groupId":1938,
+"name":"Alternate Art Promos",
+"publishedOn":"2017-03-19",
+"supplemental":true
+},
+{
 "groupId":1863,
 "name":"SM Base Set",
 "publishedOn":"2017-02-03",
@@ -1050,6 +1026,12 @@
 "supplemental":false
 },
 {
+"groupId":2175,
+"name":"Burger King Promos",
+"publishedOn":"2008-07-07",
+"supplemental":true
+},
+{
 "groupId":1390,
 "name":"Majestic Dawn",
 "publishedOn":"2008-05-21",
@@ -1176,6 +1158,12 @@
 "supplemental":false
 },
 {
+"groupId":2332,
+"name":"Professor Program Promos",
+"publishedOn":"2004-08-30",
+"supplemental":true
+},
+{
 "groupId":2214,
 "name":"Kids WB Promos",
 "publishedOn":"2004-07-02",
@@ -1203,6 +1191,12 @@
 "groupId":1392,
 "name":"EX Sandstorm",
 "publishedOn":"2003-09-18",
+"supplemental":false
+},
+{
+"groupId":1423,
+"name":"Nintendo Promos",
+"publishedOn":"2003-08-01",
 "supplemental":false
 },
 {
@@ -1288,6 +1282,12 @@
 "name":"Gym Heroes",
 "publishedOn":"2000-10-14",
 "supplemental":false
+},
+{
+"groupId":2205,
+"name":"Pikachu World Collection Promos",
+"publishedOn":"2000-09-12",
+"supplemental":true
 },
 {
 "groupId":1373,

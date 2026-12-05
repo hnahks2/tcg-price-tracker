@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-05 00:59",
+"updated":"2026-12-05 09:51",
 "dates":[
 "2026-12-02",
 "2026-12-03",
@@ -21,7 +21,7 @@
 "groupId":1543,
 "name":"EX Trainer Kit 1: Latias & Latios",
 "abbr":"PR",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":21,
 "priced":20
@@ -30,25 +30,16 @@
 "groupId":1542,
 "name":"EX Trainer Kit 2: Plusle & Minun",
 "abbr":"PR",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":25,
 "priced":24
 },
 {
-"groupId":1423,
-"name":"Nintendo Promos",
-"abbr":"PR",
-"publishedOn":"2026-12-03",
-"supplemental":false,
-"count":95,
-"priced":74
-},
-{
 "groupId":1422,
 "name":"POP Series 1",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":20,
 "priced":25
@@ -57,7 +48,7 @@
 "groupId":1447,
 "name":"POP Series 2",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":19,
 "priced":25
@@ -66,7 +57,7 @@
 "groupId":1442,
 "name":"POP Series 3",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":19,
 "priced":24
@@ -75,7 +66,7 @@
 "groupId":1452,
 "name":"POP Series 4",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":18,
 "priced":23
@@ -84,7 +75,7 @@
 "groupId":1439,
 "name":"POP Series 5",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":18,
 "priced":21
@@ -93,7 +84,7 @@
 "groupId":1432,
 "name":"POP Series 6",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":19,
 "priced":26
@@ -102,7 +93,7 @@
 "groupId":1414,
 "name":"POP Series 7",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":18,
 "priced":23
@@ -111,52 +102,34 @@
 "groupId":1450,
 "name":"POP Series 8",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":19,
-"priced":31
+"priced":30
 },
 {
 "groupId":1446,
 "name":"POP Series 9",
 "abbr":"POP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":false,
 "count":19,
 "priced":24
 },
 {
-"groupId":1938,
-"name":"Alternate Art Promos",
-"abbr":"PR",
-"publishedOn":"2026-12-03",
-"supplemental":true,
-"count":57,
-"priced":59
-},
-{
 "groupId":2289,
 "name":"Blister Exclusives",
 "abbr":"BLE",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":true,
 "count":148,
 "priced":145
 },
 {
-"groupId":2175,
-"name":"Burger King Promos",
-"abbr":"BKP",
-"publishedOn":"2026-12-03",
-"supplemental":true,
-"count":24,
-"priced":24
-},
-{
 "groupId":2776,
 "name":"First Partner Pack",
 "abbr":"FPP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":true,
 "count":33,
 "priced":33
@@ -165,28 +138,10 @@
 "groupId":2374,
 "name":"Miscellaneous Cards & Products",
 "abbr":"MCAP",
-"publishedOn":"2026-12-03",
+"publishedOn":"2026-12-04",
 "supplemental":true,
-"count":1525,
+"count":1527,
 "priced":1361
-},
-{
-"groupId":2205,
-"name":"Pikachu World Collection Promos",
-"abbr":"PWCP",
-"publishedOn":"2026-12-03",
-"supplemental":true,
-"count":22,
-"priced":18
-},
-{
-"groupId":2332,
-"name":"Professor Program Promos",
-"abbr":"PPP",
-"publishedOn":"2026-12-03",
-"supplemental":true,
-"count":70,
-"priced":55
 },
 {
 "groupId":24831,
@@ -213,7 +168,7 @@
 "publishedOn":"2026-09-16",
 "supplemental":false,
 "count":225,
-"priced":224
+"priced":225
 },
 {
 "groupId":24837,
@@ -272,7 +227,7 @@
 {
 "groupId":24529,
 "name":"Player Placement Trainer Promos",
-"abbr":"",
+"abbr":"PP",
 "publishedOn":"2026-01-02",
 "supplemental":false,
 "count":4,
@@ -339,7 +294,7 @@
 "publishedOn":"2025-05-30",
 "supplemental":false,
 "count":281,
-"priced":446
+"priced":445
 },
 {
 "groupId":24073,
@@ -366,7 +321,7 @@
 "publishedOn":"2025-01-17",
 "supplemental":false,
 "count":398,
-"priced":497
+"priced":498
 },
 {
 "groupId":23651,
@@ -456,7 +411,7 @@
 "publishedOn":"2023-11-03",
 "supplemental":false,
 "count":309,
-"priced":470
+"priced":471
 },
 {
 "groupId":23330,
@@ -510,7 +465,7 @@
 "publishedOn":"2023-08-05",
 "supplemental":false,
 "count":39,
-"priced":13
+"priced":12
 },
 {
 "groupId":23120,
@@ -578,7 +533,7 @@
 {
 "groupId":3170,
 "name":"SWSH12: Silver Tempest",
-"abbr":"SWSH12",
+"abbr":"SIT",
 "publishedOn":"2022-11-11",
 "supplemental":false,
 "count":255,
@@ -587,7 +542,7 @@
 {
 "groupId":17674,
 "name":"SWSH12: Silver Tempest Trainer Gallery",
-"abbr":"SWSH12: TG",
+"abbr":"SIT:TG",
 "publishedOn":"2022-11-11",
 "supplemental":false,
 "count":30,
@@ -596,7 +551,7 @@
 {
 "groupId":3118,
 "name":"SWSH11: Lost Origin",
-"abbr":"SWSH11",
+"abbr":"LOR",
 "publishedOn":"2022-09-09",
 "supplemental":false,
 "count":276,
@@ -605,7 +560,7 @@
 {
 "groupId":3172,
 "name":"SWSH11: Lost Origin Trainer Gallery",
-"abbr":"SWSH11: TG",
+"abbr":"LOR:TG",
 "publishedOn":"2022-09-09",
 "supplemental":false,
 "count":30,
@@ -641,7 +596,7 @@
 {
 "groupId":3040,
 "name":"SWSH10: Astral Radiance",
-"abbr":"SWSH10",
+"abbr":"ASR",
 "publishedOn":"2022-05-27",
 "supplemental":false,
 "count":256,
@@ -650,7 +605,7 @@
 {
 "groupId":3068,
 "name":"SWSH10: Astral Radiance Trainer Gallery",
-"abbr":"SWSH10:TG",
+"abbr":"ASR:TG",
 "publishedOn":"2022-05-27",
 "supplemental":false,
 "count":30,
@@ -668,7 +623,7 @@
 {
 "groupId":2948,
 "name":"SWSH09: Brilliant Stars",
-"abbr":"SWSH09",
+"abbr":"BRS",
 "publishedOn":"2022-02-25",
 "supplemental":false,
 "count":235,
@@ -677,7 +632,7 @@
 {
 "groupId":3020,
 "name":"SWSH09: Brilliant Stars Trainer Gallery",
-"abbr":"SWSH09:TG",
+"abbr":"BRS:TG",
 "publishedOn":"2022-02-25",
 "supplemental":false,
 "count":30,
@@ -686,7 +641,7 @@
 {
 "groupId":2906,
 "name":"SWSH08: Fusion Strike",
-"abbr":"SWSH08",
+"abbr":"FST",
 "publishedOn":"2021-11-12",
 "supplemental":false,
 "count":329,
@@ -695,7 +650,7 @@
 {
 "groupId":2867,
 "name":"Celebrations",
-"abbr":"CLB",
+"abbr":"CEL",
 "publishedOn":"2021-10-08",
 "supplemental":false,
 "count":75,
@@ -713,7 +668,7 @@
 {
 "groupId":2848,
 "name":"SWSH07: Evolving Skies",
-"abbr":"SWSH07",
+"abbr":"EVS",
 "publishedOn":"2021-08-27",
 "supplemental":false,
 "count":288,
@@ -722,7 +677,7 @@
 {
 "groupId":2807,
 "name":"SWSH06: Chilling Reign",
-"abbr":"SWSH06",
+"abbr":"CRE",
 "publishedOn":"2021-06-18",
 "supplemental":false,
 "count":276,
@@ -731,7 +686,7 @@
 {
 "groupId":2765,
 "name":"SWSH05: Battle Styles",
-"abbr":"SWSH05",
+"abbr":"BST",
 "publishedOn":"2021-03-19",
 "supplemental":false,
 "count":232,
@@ -767,7 +722,7 @@
 {
 "groupId":2701,
 "name":"SWSH04: Vivid Voltage",
-"abbr":"SWSH04",
+"abbr":"VIV",
 "publishedOn":"2020-11-13",
 "supplemental":false,
 "count":247,
@@ -776,7 +731,7 @@
 {
 "groupId":2685,
 "name":"Champion's Path",
-"abbr":"CHP",
+"abbr":"CPA",
 "publishedOn":"2020-09-25",
 "supplemental":false,
 "count":110,
@@ -785,7 +740,7 @@
 {
 "groupId":2675,
 "name":"SWSH03: Darkness Ablaze",
-"abbr":"SWSH03",
+"abbr":"DAA",
 "publishedOn":"2020-08-14",
 "supplemental":false,
 "count":244,
@@ -803,7 +758,7 @@
 {
 "groupId":2626,
 "name":"SWSH02: Rebel Clash",
-"abbr":"SWSH02",
+"abbr":"RCL",
 "publishedOn":"2020-05-01",
 "supplemental":false,
 "count":254,
@@ -812,7 +767,7 @@
 {
 "groupId":2585,
 "name":"SWSH01: Sword & Shield Base Set",
-"abbr":"SWSH01",
+"abbr":"SSH",
 "publishedOn":"2020-02-07",
 "supplemental":false,
 "count":289,
@@ -879,7 +834,7 @@
 "publishedOn":"2019-05-03",
 "supplemental":false,
 "count":271,
-"priced":435
+"priced":436
 },
 {
 "groupId":2409,
@@ -897,7 +852,7 @@
 "publishedOn":"2019-02-01",
 "supplemental":false,
 "count":246,
-"priced":384
+"priced":383
 },
 {
 "groupId":2328,
@@ -1014,7 +969,7 @@
 "publishedOn":"2017-05-05",
 "supplemental":false,
 "count":242,
-"priced":339
+"priced":340
 },
 {
 "groupId":23095,
@@ -1033,6 +988,15 @@
 "supplemental":false,
 "count":62,
 "priced":62
+},
+{
+"groupId":1938,
+"name":"Alternate Art Promos",
+"abbr":"PR",
+"publishedOn":"2017-03-19",
+"supplemental":true,
+"count":57,
+"priced":59
 },
 {
 "groupId":1863,
@@ -1068,7 +1032,7 @@
 "publishedOn":"2016-09-01",
 "supplemental":false,
 "count":548,
-"priced":553
+"priced":552
 },
 {
 "groupId":3087,
@@ -1086,7 +1050,7 @@
 "publishedOn":"2016-08-03",
 "supplemental":false,
 "count":160,
-"priced":237
+"priced":235
 },
 {
 "groupId":1539,
@@ -1095,7 +1059,7 @@
 "publishedOn":"2016-06-01",
 "supplemental":false,
 "count":625,
-"priced":588
+"priced":585
 },
 {
 "groupId":1780,
@@ -1158,7 +1122,7 @@
 "publishedOn":"2015-11-04",
 "supplemental":false,
 "count":227,
-"priced":320
+"priced":321
 },
 {
 "groupId":1576,
@@ -1194,7 +1158,7 @@
 "publishedOn":"2015-04-01",
 "supplemental":false,
 "count":346,
-"priced":295
+"priced":298
 },
 {
 "groupId":1525,
@@ -1221,7 +1185,7 @@
 "publishedOn":"2014-11-14",
 "supplemental":false,
 "count":62,
-"priced":52
+"priced":51
 },
 {
 "groupId":1494,
@@ -1239,7 +1203,7 @@
 "publishedOn":"2014-08-13",
 "supplemental":false,
 "count":158,
-"priced":230
+"priced":229
 },
 {
 "groupId":1692,
@@ -1257,7 +1221,7 @@
 "publishedOn":"2014-05-07",
 "supplemental":false,
 "count":147,
-"priced":215
+"priced":214
 },
 {
 "groupId":1532,
@@ -1284,7 +1248,7 @@
 "publishedOn":"2013-12-16",
 "supplemental":false,
 "count":257,
-"priced":234
+"priced":231
 },
 {
 "groupId":1522,
@@ -1329,7 +1293,7 @@
 "publishedOn":"2013-05-08",
 "supplemental":false,
 "count":128,
-"priced":224
+"priced":223
 },
 {
 "groupId":1413,
@@ -1446,7 +1410,7 @@
 "publishedOn":"2011-04-25",
 "supplemental":false,
 "count":148,
-"priced":123
+"priced":121
 },
 {
 "groupId":1415,
@@ -1509,7 +1473,7 @@
 "publishedOn":"2010-02-01",
 "supplemental":false,
 "count":38,
-"priced":32
+"priced":30
 },
 {
 "groupId":1433,
@@ -1582,6 +1546,15 @@
 "supplemental":false,
 "count":149,
 "priced":286
+},
+{
+"groupId":2175,
+"name":"Burger King Promos",
+"abbr":"BKP",
+"publishedOn":"2008-07-07",
+"supplemental":true,
+"count":24,
+"priced":24
 },
 {
 "groupId":1390,
@@ -1773,6 +1746,15 @@
 "priced":240
 },
 {
+"groupId":2332,
+"name":"Professor Program Promos",
+"abbr":"PPP",
+"publishedOn":"2004-08-30",
+"supplemental":true,
+"count":70,
+"priced":56
+},
+{
 "groupId":2214,
 "name":"Kids WB Promos",
 "abbr":"KWBP",
@@ -1816,6 +1798,15 @@
 "supplemental":false,
 "count":103,
 "priced":193
+},
+{
+"groupId":1423,
+"name":"Nintendo Promos",
+"abbr":"PR",
+"publishedOn":"2003-08-01",
+"supplemental":false,
+"count":95,
+"priced":72
 },
 {
 "groupId":1393,
@@ -1878,7 +1869,7 @@
 "publishedOn":"2002-05-24",
 "supplemental":false,
 "count":114,
-"priced":217
+"priced":218
 },
 {
 "groupId":1444,
@@ -1944,6 +1935,15 @@
 "priced":268
 },
 {
+"groupId":2205,
+"name":"Pikachu World Collection Promos",
+"abbr":"PWCP",
+"publishedOn":"2000-09-12",
+"supplemental":true,
+"count":22,
+"priced":18
+},
+{
 "groupId":1373,
 "name":"Team Rocket",
 "abbr":"TR",
@@ -1959,7 +1959,7 @@
 "publishedOn":"2000-02-24",
 "supplemental":false,
 "count":137,
-"priced":134
+"priced":135
 },
 {
 "groupId":630,
@@ -2004,7 +2004,7 @@
 "publishedOn":"1999-01-09",
 "supplemental":false,
 "count":111,
-"priced":206
+"priced":207
 }
 ]
 }
