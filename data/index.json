@@ -1,5 +1,5 @@
 {
-"updated":"2026-12-22 01:58",
+"updated":"2026-12-22 09:38",
 "dates":[
 "2026-12-02",
 "2026-12-03",
@@ -38,7 +38,7 @@
 "groupId":1543,
 "name":"EX Trainer Kit 1: Latias & Latios",
 "abbr":"PR",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":21,
 "priced":20
@@ -47,7 +47,7 @@
 "groupId":1542,
 "name":"EX Trainer Kit 2: Plusle & Minun",
 "abbr":"PR",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":25,
 "priced":24
@@ -56,7 +56,7 @@
 "groupId":1422,
 "name":"POP Series 1",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":20,
 "priced":25
@@ -65,7 +65,7 @@
 "groupId":1447,
 "name":"POP Series 2",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":19,
 "priced":25
@@ -74,7 +74,7 @@
 "groupId":1442,
 "name":"POP Series 3",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":19,
 "priced":25
@@ -83,7 +83,7 @@
 "groupId":1452,
 "name":"POP Series 4",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":18,
 "priced":24
@@ -92,7 +92,7 @@
 "groupId":1439,
 "name":"POP Series 5",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":18,
 "priced":21
@@ -101,7 +101,7 @@
 "groupId":1432,
 "name":"POP Series 6",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":19,
 "priced":26
@@ -110,7 +110,7 @@
 "groupId":1414,
 "name":"POP Series 7",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":18,
 "priced":24
@@ -119,7 +119,7 @@
 "groupId":1450,
 "name":"POP Series 8",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":19,
 "priced":31
@@ -128,7 +128,7 @@
 "groupId":1446,
 "name":"POP Series 9",
 "abbr":"POP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":false,
 "count":19,
 "priced":24
@@ -137,7 +137,7 @@
 "groupId":2289,
 "name":"Blister Exclusives",
 "abbr":"BLE",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":true,
 "count":148,
 "priced":146
@@ -146,7 +146,7 @@
 "groupId":2776,
 "name":"First Partner Pack",
 "abbr":"FPP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":true,
 "count":33,
 "priced":33
@@ -155,10 +155,10 @@
 "groupId":2374,
 "name":"Miscellaneous Cards & Products",
 "abbr":"MCAP",
-"publishedOn":"2026-12-20",
+"publishedOn":"2026-12-21",
 "supplemental":true,
 "count":1549,
-"priced":1364
+"priced":1365
 },
 {
 "groupId":24831,
@@ -257,7 +257,7 @@
 "publishedOn":"2025-11-14",
 "supplemental":false,
 "count":159,
-"priced":240
+"priced":239
 },
 {
 "groupId":24451,
@@ -509,7 +509,7 @@
 "publishedOn":"2023-03-31",
 "supplemental":false,
 "count":304,
-"priced":484
+"priced":486
 },
 {
 "groupId":24382,
@@ -788,7 +788,7 @@
 "publishedOn":"2020-02-07",
 "supplemental":false,
 "count":289,
-"priced":453
+"priced":451
 },
 {
 "groupId":2545,
@@ -842,7 +842,7 @@
 "publishedOn":"2019-08-02",
 "supplemental":false,
 "count":299,
-"priced":485
+"priced":483
 },
 {
 "groupId":2420,
@@ -851,7 +851,7 @@
 "publishedOn":"2019-05-03",
 "supplemental":false,
 "count":271,
-"priced":434
+"priced":433
 },
 {
 "groupId":2409,
@@ -860,7 +860,7 @@
 "publishedOn":"2019-04-05",
 "supplemental":false,
 "count":40,
-"priced":37
+"priced":36
 },
 {
 "groupId":2377,
@@ -869,7 +869,7 @@
 "publishedOn":"2019-02-01",
 "supplemental":false,
 "count":246,
-"priced":384
+"priced":385
 },
 {
 "groupId":2328,
@@ -878,7 +878,7 @@
 "publishedOn":"2018-11-02",
 "supplemental":false,
 "count":271,
-"priced":428
+"priced":427
 },
 {
 "groupId":2364,
@@ -1031,7 +1031,7 @@
 "publishedOn":"2016-12-14",
 "supplemental":false,
 "count":329,
-"priced":311
+"priced":310
 },
 {
 "groupId":1842,
@@ -1040,7 +1040,7 @@
 "publishedOn":"2016-11-02",
 "supplemental":false,
 "count":176,
-"priced":238
+"priced":240
 },
 {
 "groupId":1840,
@@ -1085,7 +1085,7 @@
 "publishedOn":"2016-05-02",
 "supplemental":false,
 "count":167,
-"priced":247
+"priced":248
 },
 {
 "groupId":1796,
@@ -1202,7 +1202,7 @@
 "publishedOn":"2014-11-14",
 "supplemental":false,
 "count":62,
-"priced":52
+"priced":51
 },
 {
 "groupId":1494,
@@ -1220,7 +1220,7 @@
 "publishedOn":"2014-08-13",
 "supplemental":false,
 "count":158,
-"priced":229
+"priced":228
 },
 {
 "groupId":1692,
@@ -1256,7 +1256,7 @@
 "publishedOn":"2014-02-05",
 "supplemental":false,
 "count":197,
-"priced":286
+"priced":285
 },
 {
 "groupId":1451,
@@ -1265,7 +1265,7 @@
 "publishedOn":"2013-12-16",
 "supplemental":false,
 "count":257,
-"priced":231
+"priced":232
 },
 {
 "groupId":1522,
@@ -1418,7 +1418,7 @@
 "publishedOn":"2011-04-25",
 "supplemental":false,
 "count":133,
-"priced":224
+"priced":225
 },
 {
 "groupId":1407,
@@ -1427,7 +1427,7 @@
 "publishedOn":"2011-04-25",
 "supplemental":false,
 "count":148,
-"priced":122
+"priced":121
 },
 {
 "groupId":1415,
@@ -1472,7 +1472,7 @@
 "publishedOn":"2010-05-12",
 "supplemental":false,
 "count":98,
-"priced":179
+"priced":180
 },
 {
 "groupId":1402,
@@ -1643,7 +1643,7 @@
 "publishedOn":"2007-05-23",
 "supplemental":false,
 "count":135,
-"priced":254
+"priced":256
 },
 {
 "groupId":1421,
@@ -1652,7 +1652,7 @@
 "publishedOn":"2007-05-01",
 "supplemental":false,
 "count":66,
-"priced":61
+"priced":60
 },
 {
 "groupId":1383,
@@ -1688,7 +1688,7 @@
 "publishedOn":"2006-05-03",
 "supplemental":false,
 "count":115,
-"priced":209
+"priced":208
 },
 {
 "groupId":1378,
@@ -1760,7 +1760,7 @@
 "publishedOn":"2004-08-30",
 "supplemental":false,
 "count":120,
-"priced":241
+"priced":240
 },
 {
 "groupId":2332,
@@ -1769,7 +1769,7 @@
 "publishedOn":"2004-08-30",
 "supplemental":true,
 "count":70,
-"priced":52
+"priced":54
 },
 {
 "groupId":2214,
@@ -1787,7 +1787,7 @@
 "publishedOn":"2004-06-14",
 "supplemental":false,
 "count":107,
-"priced":195
+"priced":194
 },
 {
 "groupId":1377,
@@ -1868,7 +1868,7 @@
 "publishedOn":"2002-09-15",
 "supplemental":false,
 "count":168,
-"priced":326
+"priced":327
 },
 {
 "groupId":24493,
@@ -1895,7 +1895,7 @@
 "publishedOn":"2002-02-28",
 "supplemental":false,
 "count":119,
-"priced":221
+"priced":220
 },
 {
 "groupId":1389,
